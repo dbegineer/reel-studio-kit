@@ -8,7 +8,7 @@ Videos are rendered with [lemo-opuscar](https://github.com/lemomo-ai/lemo-opusca
 | learnaiwidaragorn | what Aragon learns about AI + AI news | English voiceover (Kokoro, offline) + synth score | explainer |
 | smoothsaint-mystic | **only Aragon's own songs** (devotional EDM/trance) | his MP3, his chosen start → end | mood (cosmic) |
 | smoothsaint | his favourite Hindi & English songs | none in the render; song added in the Instagram app | mood (sunset/image) |
-| stringsoflife | motivational quote videos | none or his music; IG library | mood (calm/light/image) |
+| stringsoflife | motivational quote videos (English) | none or his music; IG library | mood (calm/light/image) |
 
 ```
 channels.json          per-channel brand: accent colours, icon/logo, CTA card text, caption language, base hashtags

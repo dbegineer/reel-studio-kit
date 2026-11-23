@@ -143,9 +143,9 @@
     "logo": "channels/stringsoflife/logo.png",
     "length": "6-20s quote loops by default (research: short loops are re-read and rewatched); 20-45s for two-part quotes",
     "cta": {
-      "title": "ज़िंदगी से जुड़िए, हमसे जुड़िए",
+      "title": "Connect with life.",
       "lines": [
-        "Connect with life. Connect with us."
+        "Connect with us."
       ],
       "accent_line": 0,
       "sub": [
@@ -156,7 +156,7 @@
       "vo": ""
     },
     "caption": {
-      "language": "Hindi (Devanagari) first line, Hinglish/English rest",
+      "language": "English only",
       "emoji": "soft: 🤍 🍃 🕊️ ✨",
       "hashtags_base": [
         "#motivation",
@@ -169,6 +169,7 @@
         "#stringsoflife"
       ]
     },
-    "niche": "motivational quote videos"
+    "niche": "motivational quote videos",
+    "quote_language": "English only"
   }
 }

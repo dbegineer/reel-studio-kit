@@ -61,17 +61,18 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 
 ---
 
-## Strings of Life: motivational quote videos (Hindi / Hinglish / English), music only
-**Audience:** India, 18–35, wants motivation, discipline, self-belief and life lessons; shares quotes as a status.
+## Strings of Life: motivational quote videos (English), music only
+**Audience:** India + global, 18–35, wants motivation, discipline, self-belief and life lessons; shares quotes as a status.
+**Language:** Aragon presents quotes in **English only**: on screen, cover and caption.
 
-**What breaks out**
+**What breaks out** (research ran on Hindi + English motivational outliers; the format patterns carry over)
 - *One punchy quote, readable from frame 1, minimal background* (black, textured paper, or one cinematic still). @dabhi.shambhusinh (2.2M), @_shubh_1347 (24×), @hindi_vibes_00_ (39×), @black_aura99999 (763K, 6 s). Mostly 6–20 s loops: people re-read and rewatch.
 - *Quote over cinematic B-roll*: night city, a man in thought, fire, an eagle (@upsclovermotivation007 12×, @ganga.mahaarti.kashi). Text stays; the shot changes once.
-- *Beat-synced text*: words land on the beat of an upbeat or bass track (@king_sultan_143 20×, @hx.haisee 2.5M).
-- Themes: dreams vs. struggle ("हमारी दिवाली उस दिन होगी जिस दिन…"), self-respect, discipline, calm confidence, "still growing, still going".
+- *Beat-synced text*: words land on the beat of an upbeat or bass track (@king_sultan_143 20×, @hx.haisee 2.5M with an English quote).
+- Themes: dreams vs. struggle, self-respect, discipline, calm confidence, "still growing, still going".
 
-**Hook formulas:** the quote *is* the hook; a setup → turn structure; Hinglish one-liners with a twist; "अभी मैं वहाँ नहीं पहुँचा…" (relatable struggle → promise).
+**Hook formulas:** the quote *is* the hook; setup → turn ("They laughed at the start. They'll clap at the end."); short declaratives; relatable struggle → promise.
 **Buildup:** for 6–20 s, none: hold the full quote. For 20–45 s: line 1 → beat → line 2 (the turn) → brand card.
-**Visual language:** the brand's magenta-violet glow on near-black; or monochrome cinematic stills with one accent word; slow push-in, subtle grain, words that land on the beat.
-**Text:** write original quotes (or Aragon's own), never copy other creators' lines. Devanagari or Roman Hindi as he prefers; one accent-coloured key word.
-**CTA:** "ज़िंदगी से जुड़िए, हमसे जुड़िए · Connect with life. Connect with us." + "Send this to someone who needs it 🤍" (shares drive this niche).
+**Visual language:** the brand's magenta-violet glow on near-black, or monochrome cinematic stills with one accent word; slow push-in, subtle grain, words that land on the beat. Serif (Cormorant) for reflective quotes, Inter bold for punchy ones.
+**Text:** write original quotes (or Aragon's own), never copy other creators' lines; one accent-coloured key word.
+**CTA:** "Connect with life. Connect with us." + "vibrations of peace & purpose" + "Send this to someone who needs it 🤍" (shares drive this niche).

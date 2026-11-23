@@ -13,7 +13,7 @@ export async function loadBrand(id, root = './kit') {
   CH = all[id]; if (!CH) throw new Error('unknown channel ' + id);
   PAL.accent = CH.accent;
   ICON = await img(`${root}/${CH.icon}`); LOGO = await img(`${root}/${CH.logo}`);
-  await Promise.all(['500 40px Inter', '600 40px Inter', '700 40px Inter', '500 40px JBMono', '500 40px NotoDeva', '700 40px NotoDeva', '400 40px TiroDeva', '500 40px Cormorant', 'italic 500 40px Cormorant'].map(f => document.fonts.load(f)));
+  await Promise.all(['500 40px Inter', '600 40px Inter', '700 40px Inter', '500 40px JBMono', '500 40px NotoDeva', '700 40px NotoDeva', '400 40px TiroDeva', '500 40px Cormorant', '600 40px Cormorant', 'italic 500 40px Cormorant', 'italic 600 40px Cormorant', '400 40px Inter', '600 40px InterTight', '400 40px JBMono'].map(f => document.fonts.load(f)));
   return CH;
 }
 
