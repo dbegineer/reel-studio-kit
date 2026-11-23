@@ -1,0 +1,20 @@
+{
+  "channel": "smoothsaint-mystic",
+  "dur": 24,
+  "look": "cosmic",
+  "image": "art.jpg",
+  "bpm": 128,
+  "beat_offset": 0.0,
+  "texts": [
+    { "t0": 0.4, "t1": 6.0, "text": "In the end, always Him", "size": 72, "font": "serif", "accent": "Him" },
+    { "t0": 6.6, "t1": 16.0, "text": "ॐ नमः शिवाय", "size": 84, "font": "deva" }
+  ],
+  "cta_at": 19.5,
+  "_notes": {
+    "look": "cosmic (devotional/trance) | sunset (song picks) | calm (quotes, dark) | light (quotes, light) | image (full-bleed photo/AI art with Ken Burns)",
+    "image": "optional; cosmic draws it as round centre art, other looks as a dimmed full-bleed background",
+    "bpm": "for SmoothSaint-Mystic, from kit/bpm.py on his track section; 0 = no beat pulses",
+    "dur": "Mystic: end - start of his chosen section. SmoothSaint: length of the song clip he'll add in Instagram. Strings: 6-20s",
+    "texts": "word-by-word reveal (stagger 0.12s; set words:false to show at once). accent = one word drawn in the brand accent"
+  }
+}

@@ -1,0 +1,9 @@
+[
+ {"id":"h0","sec":"hook","text":"Your A.I. never reads words. It only sees numbers."},
+ {"id":"h1","sec":"hook","text":"So how does it guess your next word? Three steps. Stay for step two."},
+ {"id":"a1","sec":"s1","text":"Step one: ..."},
+ {"id":"b1","sec":"s1","text":"But here's the problem: ..."},
+ {"id":"a2","sec":"s2","text":"Step two: ..."},
+ {"id":"a3","sec":"s3","text":"Step three: ..."},
+ {"id":"c1","sec":"cta","text":"Come learn A.I. with me. Follow Learn A.I. with Aragorn."}
+]

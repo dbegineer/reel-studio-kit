@@ -1,0 +1,11 @@
+import { renderFilm, buildEvents, setLogo, setTiming, sections } from './film.js';
+import * as F from './film.js';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+await Promise.all(['400 40px Inter','500 40px Inter','600 40px Inter','700 40px Inter','600 40px InterTight','400 40px JBMono','500 40px JBMono'].map(f => document.fonts.load(f)));
+const img = new Image(); img.src = 'logo.png'; await img.decode(); setLogo(img);
+setTiming(await (await fetch('timing.json')).json());
+window.DUR = F.DUR;
+window.EV = buildEvents();
+window.SECTIONS = sections();
+window.render = t => renderFilm(g, t);
+window.READY = true;

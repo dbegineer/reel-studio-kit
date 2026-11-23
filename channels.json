@@ -1,0 +1,174 @@
+{
+  "learnaiwidaragorn": {
+    "name": "Learn AI wid Aragorn",
+    "handle_ig": "learnAIwidAragorn",
+    "youtube": "",
+    "template": "explainer",
+    "voiceover": true,
+    "voice": "am_michael",
+    "theme": "dark",
+    "accent": "#8B7CFF",
+    "accent2": "#B9AEFF",
+    "bg": "#06070A",
+    "icon": "channels/learnaiwidaragorn/icon.png",
+    "logo": "channels/learnaiwidaragorn/logo.png",
+    "length": "30-60s (up to ~110s only for deep concepts, on request)",
+    "cta": {
+      "title": "Come learn AI",
+      "lines": [
+        "& the cool stuff happening",
+        "across the AI space"
+      ],
+      "accent_line": 1,
+      "sub": [
+        "This channel collates all the different",
+        "aspects for you 😊"
+      ],
+      "button": "Follow @learnAIwidAragorn",
+      "vo": "Come learn A.I. with me. Follow Learn A.I. with Aragorn."
+    },
+    "caption": {
+      "language": "English (light Hinglish ok)",
+      "emoji": "low-medium",
+      "hashtags_base": [
+        "#learnai",
+        "#aiexplained",
+        "#artificialintelligence",
+        "#machinelearning",
+        "#genai",
+        "#claudeai",
+        "#aiengineering",
+        "#techreels"
+      ]
+    },
+    "niche": "what Aragon is learning about AI + recent AI advancements/news"
+  },
+  "smoothsaint-mystic": {
+    "name": "SmoothSaint Mystic",
+    "handle_ig": "",
+    "youtube": "Smoothsaint.mystic",
+    "template": "mood",
+    "voiceover": false,
+    "theme": "dark",
+    "accent": "#9B6BFF",
+    "accent2": "#4FD6FF",
+    "bg": "#05040E",
+    "icon": "channels/smoothsaint-mystic/icon.png",
+    "logo": "channels/smoothsaint-mystic/logo.png",
+    "length": "the section he picks (end - start), usually 15-45s",
+    "cta": {
+      "title": "Follow for more such songs 🔱",
+      "lines": [
+        "Visit our YouTube channel"
+      ],
+      "accent_line": 0,
+      "sub": [
+        "▶  Smoothsaint.mystic"
+      ],
+      "button": "Follow & subscribe",
+      "vo": ""
+    },
+    "caption": {
+      "language": "English + Hindi/Sanskrit words (Mahadev, Om Namah Shivaya)",
+      "emoji": "devotional: 🔱 🕉️ 🙏 🌌",
+      "hashtags_base": [
+        "#mahadev",
+        "#shiva",
+        "#harharmahadev",
+        "#omnamahshivaya",
+        "#bholenath",
+        "#psytrance",
+        "#devotionalmusic",
+        "#trancemusic",
+        "#spiritualmusic",
+        "#smoothsaintmystic"
+      ]
+    },
+    "niche": "ONLY Aragon's own songs (devotional EDM/trance); he supplies the MP3 + start and end time",
+    "track_required": true
+  },
+  "smoothsaint": {
+    "name": "SmoothSaint",
+    "handle_ig": "",
+    "youtube": "",
+    "template": "mood",
+    "voiceover": false,
+    "theme": "dark",
+    "accent": "#E8A85A",
+    "accent2": "#F3D3A0",
+    "bg": "#0E0A08",
+    "icon": "channels/smoothsaint/icon.png",
+    "logo": "channels/smoothsaint/logo.png",
+    "length": "15-40s; song from 0s, loopable",
+    "cta": {
+      "title": "Songs that stay with you 🎧",
+      "lines": [
+        "Hindi & English favourites,",
+        "handpicked"
+      ],
+      "accent_line": 1,
+      "sub": [
+        "Save this for your playlist 🤍"
+      ],
+      "button": "Follow SmoothSaint",
+      "vo": ""
+    },
+    "caption": {
+      "language": "Hinglish / English",
+      "emoji": "medium: 🎧 🤍 ❤️‍🩹 🌅",
+      "hashtags_base": [
+        "#feelthesong",
+        "#songlyrics",
+        "#bollywoodsongs",
+        "#hindisongs",
+        "#englishsongs",
+        "#musicreels",
+        "#songoftheday",
+        "#aestheticreels"
+      ]
+    },
+    "niche": "Aragon's favourite Hindi & English songs"
+  },
+  "stringsoflife": {
+    "name": "Strings of Life",
+    "handle_ig": "",
+    "youtube": "",
+    "template": "mood",
+    "voiceover": false,
+    "theme": "light-or-dark",
+    "accent": "#B62BF2",
+    "accent2": "#E07BFF",
+    "bg": "#0B0710",
+    "icon": "channels/stringsoflife/icon.png",
+    "logo": "channels/stringsoflife/logo.png",
+    "length": "6-20s quote loops by default (research: short loops are re-read and rewatched); 20-45s for two-part quotes",
+    "cta": {
+      "title": "ज़िंदगी से जुड़िए, हमसे जुड़िए",
+      "lines": [
+        "Connect with life. Connect with us."
+      ],
+      "accent_line": 0,
+      "sub": [
+        "vibrations of peace & purpose",
+        "Send this to someone who needs it 🤍"
+      ],
+      "button": "Follow Strings of Life",
+      "vo": ""
+    },
+    "caption": {
+      "language": "Hindi (Devanagari) first line, Hinglish/English rest",
+      "emoji": "soft: 🤍 🍃 🕊️ ✨",
+      "hashtags_base": [
+        "#motivation",
+        "#motivationalquotes",
+        "#hindiquotes",
+        "#successmindset",
+        "#lifelessons",
+        "#discipline",
+        "#selfbelief",
+        "#stringsoflife"
+      ]
+    },
+    "niche": "motivational quote videos"
+  }
+}

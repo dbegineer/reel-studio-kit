@@ -1,0 +1,122 @@
+[
+ {
+  "id": "h0",
+  "text": "Your A.I. never reads words. It only sees numbers.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "h1",
+  "text": "So how does it know what you mean, and guess your next word? Five steps. Stay for step four, it's the clever bit.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "t1",
+  "text": "Step one: tokenization. Your text is chopped into tokens. Whole words, or pieces, like token, and ization.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "t3",
+  "text": "Each token gets an I.D., and becomes a vector: a long list of numbers for its meaning, plus its position.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "b1",
+  "text": "But here's the problem. Is this a river bank, or a money bank? The numbers alone can't tell.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "q1",
+  "text": "Step two: every word gets three new roles. Learned weights, plus a bias, create a query, a key, and a value.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "q3",
+  "text": "The query asks: what am I looking for?",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "q4",
+  "text": "The key says: here's what I contain.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "q5",
+  "text": "And the value is what it passes on.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "b2",
+  "text": "So how does bank find the word that matters?",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "s1",
+  "text": "Step three: attention scores. Bank's query is compared with every key. Higher score, more relevant.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "b3",
+  "text": "But raw scores like three point one mean nothing yet.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "m1",
+  "text": "Step four, the clever bit: softmax. It raises e to each score, so big ones stand out, then divides by the total, so everything adds up to one hundred percent.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "m3",
+  "text": "River gets sixty-two percent of bank's attention.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "b4",
+  "text": "Now watch what bank does with that.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "o1",
+  "text": "It takes a mix of every word's value, weighted by those percentages. So now, bank means riverside, not money.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "b5",
+  "text": "And here's the payoff.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "n1",
+  "text": "Step five: the next token. After many layers, the last token's vector is scored against the whole vocabulary.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "n3",
+  "text": "Softmax turns those scores into probabilities. The model picks one, adds it, and repeats. That's how chatbots like ChatGPT and Claude write.",
+  "voice": "am_michael",
+  "speed": 1.07
+ },
+ {
+  "id": "c1",
+  "text": "Come learn A.I. with me. Follow Learn A.I. with Aragorn.",
+  "voice": "am_michael",
+  "speed": 1.07
+ }
+]

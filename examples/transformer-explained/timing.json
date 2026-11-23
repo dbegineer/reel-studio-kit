@@ -1,0 +1,145 @@
+{
+ "lines": {
+  "h0": {
+   "s": 0.5,
+   "d": 3.49,
+   "e": 3.99,
+   "text": "Your A.I. never reads words. It only sees numbers.",
+   "sec": "hook"
+  },
+  "h1": {
+   "s": 4.31,
+   "d": 6.331,
+   "e": 10.641,
+   "text": "So how does it know what you mean, and guess your next word? Five steps. Stay for step four, it's the clever bit.",
+   "sec": "hook"
+  },
+  "t1": {
+   "s": 11.391,
+   "d": 7.226,
+   "e": 18.617,
+   "text": "Step one: tokenization. Your text is chopped into tokens. Whole words, or pieces, like token, and ization.",
+   "sec": "tok"
+  },
+  "t3": {
+   "s": 18.937,
+   "d": 6.688,
+   "e": 25.625,
+   "text": "Each token gets an I.D., and becomes a vector: a long list of numbers for its meaning, plus its position.",
+   "sec": "tok"
+  },
+  "b1": {
+   "s": 25.945,
+   "d": 5.524,
+   "e": 31.469,
+   "text": "But here's the problem. Is this a river bank, or a money bank? The numbers alone can't tell.",
+   "sec": "tok"
+  },
+  "q1": {
+   "s": 32.219,
+   "d": 6.964,
+   "e": 39.183,
+   "text": "Step two: every word gets three new roles. Learned weights, plus a bias, create a query, a key, and a value.",
+   "sec": "qkv"
+  },
+  "q3": {
+   "s": 39.503,
+   "d": 2.339,
+   "e": 41.842,
+   "text": "The query asks: what am I looking for?",
+   "sec": "qkv"
+  },
+  "q4": {
+   "s": 42.162,
+   "d": 2.132,
+   "e": 44.294,
+   "text": "The key says: here's what I contain.",
+   "sec": "qkv"
+  },
+  "q5": {
+   "s": 44.614,
+   "d": 1.928,
+   "e": 46.542,
+   "text": "And the value is what it passes on.",
+   "sec": "qkv"
+  },
+  "b2": {
+   "s": 47.292,
+   "d": 2.415,
+   "e": 49.707,
+   "text": "So how does bank find the word that matters?",
+   "sec": "sc"
+  },
+  "s1": {
+   "s": 50.027,
+   "d": 6.137,
+   "e": 56.164,
+   "text": "Step three: attention scores. Bank's query is compared with every key. Higher score, more relevant.",
+   "sec": "sc"
+  },
+  "b3": {
+   "s": 56.484,
+   "d": 2.958,
+   "e": 59.442,
+   "text": "But raw scores like three point one mean nothing yet.",
+   "sec": "sc"
+  },
+  "m1": {
+   "s": 60.192,
+   "d": 10.461,
+   "e": 70.653,
+   "text": "Step four, the clever bit: softmax. It raises e to each score, so big ones stand out, then divides by the total, so everything adds up to one hundred percent.",
+   "sec": "sm"
+  },
+  "m3": {
+   "s": 70.973,
+   "d": 2.705,
+   "e": 73.678,
+   "text": "River gets sixty-two percent of bank's attention.",
+   "sec": "sm"
+  },
+  "b4": {
+   "s": 73.998,
+   "d": 1.862,
+   "e": 75.86,
+   "text": "Now watch what bank does with that.",
+   "sec": "sm"
+  },
+  "o1": {
+   "s": 76.61,
+   "d": 7.257,
+   "e": 83.867,
+   "text": "It takes a mix of every word's value, weighted by those percentages. So now, bank means riverside, not money.",
+   "sec": "out"
+  },
+  "b5": {
+   "s": 84.617,
+   "d": 1.238,
+   "e": 85.855,
+   "text": "And here's the payoff.",
+   "sec": "nx"
+  },
+  "n1": {
+   "s": 86.175,
+   "d": 7.16,
+   "e": 93.335,
+   "text": "Step five: the next token. After many layers, the last token's vector is scored against the whole vocabulary.",
+   "sec": "nx"
+  },
+  "n3": {
+   "s": 93.655,
+   "d": 9.708,
+   "e": 103.363,
+   "text": "Softmax turns those scores into probabilities. The model picks one, adds it, and repeats. That's how chatbots like ChatGPT and Claude write.",
+   "sec": "nx"
+  },
+  "c1": {
+   "s": 104.113,
+   "d": 3.511,
+   "e": 107.624,
+   "text": "Come learn A.I. with me. Follow Learn A.I. with Aragorn.",
+   "sec": "cta"
+  }
+ },
+ "dur": 109.02
+}

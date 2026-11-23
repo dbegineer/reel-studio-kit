@@ -1,0 +1,15 @@
+/* All fonts are SIL Open Font License (Inter, Inter Tight, JetBrains Mono, Noto Sans Devanagari, Tiro Devanagari Hindi, Cormorant Garamond) */
+@font-face{font-family:Inter;src:url(Inter-Regular.otf);font-weight:400;font-display:block}
+@font-face{font-family:Inter;src:url(Inter-Medium.otf);font-weight:500;font-display:block}
+@font-face{font-family:Inter;src:url(Inter-SemiBold.otf);font-weight:600;font-display:block}
+@font-face{font-family:Inter;src:url(Inter-Bold.otf);font-weight:700;font-display:block}
+@font-face{font-family:InterTight;src:url(InterTight-600.woff2);font-weight:600;font-display:block}
+@font-face{font-family:JBMono;src:url(jetbrains-mono-latin-400-normal.woff2);font-weight:400;font-display:block}
+@font-face{font-family:JBMono;src:url(jetbrains-mono-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:NotoDeva;src:url(noto-sans-devanagari-devanagari-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:NotoDeva;src:url(noto-sans-devanagari-devanagari-700-normal.woff2);font-weight:700;font-display:block}
+@font-face{font-family:TiroDeva;src:url(tiro-devanagari-hindi-devanagari-400-normal.woff2);font-weight:400;font-display:block}
+@font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-600-normal.woff2);font-weight:600;font-display:block}
+@font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic;font-display:block}
+@font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic;font-display:block}
