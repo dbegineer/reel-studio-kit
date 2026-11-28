@@ -1,6 +1,6 @@
 # reel-studio-kit
 
-Brand kit + reusable code for Aragon's Instagram reels, used by the **reel-studio** Claude skill.
+Brand kit + reusable code for Aragon's videos: **9:16 reels/shorts** and **16:9 full-length videos** (whole songs for YouTube), used by the **reel-studio** and **niche-analyzer** Claude skills.
 Videos are rendered with [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (films made with it are yours to post).
 
 | Channel | Niche | Audio | Template |
@@ -21,12 +21,14 @@ kit/engine.vertical.js Dark Tech Keynote engine at 1080x1920 (+ Devanagari/serif
 kit/timing.py          lines.json + voice durations → timing.json (every visual cue keys off this)
 kit/mix.py             VO + ducked bed (synth score | his track from a start time | silent) + foley → WAV (~-14 LUFS)
 kit/bpm.py             tempo + first-beat offset of a song section (numpy only)
-kit/cover.py           1080x1920 cover from a still: blurred frame + big title + icon; Hindi/Latin mixed text
+kit/bands.py           per-frame spectrum/rms/bass of a song → bands.json for music-reactive visuals
+kit/cover.py           reel cover (1080x1920) or YouTube thumbnail (--size 1280x720): title + icon; Hindi/Latin mixed text
 kit/analyze_video.py   style fingerprint of a sample video: pacing, cuts, palette, light, audio type, tempo, loudness + hook/sheet images
 RESEARCH.md            research sources: vidIQ and free/near-free alternatives (Apify, YouTube Data API, TikTok Creative Center, Gemini free tier)
 kit/fonts/             OFL fonts: Inter, Inter Tight, JetBrains Mono, Noto Sans Devanagari, Tiro Devanagari Hindi, Cormorant
 templates/explainer/   voice-timed explainer skeleton (learnAIwidAragorn)
-templates/mood/        spec-driven music reel: looks cosmic | sunset | calm | light | image; beat pulses; word reveals
+templates/mood/        spec-driven music video, any format: looks cosmic | sunset | calm | light | image; beat/bass pulses;
+                       spectrum visualizer; LRC lyrics (own songs); title card; word reveals; CTA end card
 examples/transformer-explained/   the full 1:49 transformer reel (film.js, lines, timing): copy its scene patterns
 ```
 

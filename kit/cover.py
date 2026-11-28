@@ -2,18 +2,19 @@
 Tip: pick a still with no text on it (e.g. just before the first text card) for the cleanest cover.
 Instagram's profile grid crops covers to the centre 3:4 (1080x1440), so the title stays inside y 300-1600.
 
-usage: python cover.py still.jpg "Title line one|line two" channel_id out.jpg [--kit ..] [--accent-word Softmax]
+usage: python cover.py still.jpg "Title line one|line two" channel_id out.jpg [--kit ..] [--accent-word Softmax] [--size 1080x1920|1280x720]
+       --size 1280x720 makes a YouTube thumbnail (keep it to 2-4 big words; the duration badge sits bottom-right)
 """
 import json, sys, argparse
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 ap = argparse.ArgumentParser()
 ap.add_argument('still'); ap.add_argument('title'); ap.add_argument('channel'); ap.add_argument('out')
-ap.add_argument('--kit', default='.'); ap.add_argument('--accent-word', default='')
+ap.add_argument('--kit', default='.'); ap.add_argument('--accent-word', default=''); ap.add_argument('--size', default='1080x1920')
 a = ap.parse_args()
 CH = json.load(open(f'{a.kit}/channels.json'))[a.channel]
-W, H = 1080, 1920
+W, H = map(int, a.size.split('x')); VERT = H > W
 im = Image.open(a.still).convert('RGB').resize((W, H))
-im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(16))).enhance(0.40).convert('RGBA')   # soft background: no competing text
+im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(16 if VERT else 6))).enhance(0.40 if VERT else 0.55).convert('RGBA')   # soft background: no competing text
 d = ImageDraw.Draw(im)
 deva = any('ऀ' <= ch <= 'ॿ' for ch in a.title)
 F = f'{a.kit}/kit/fonts/'
@@ -30,10 +31,10 @@ def runs(word):  # split into (text, is_devanagari) runs so punctuation uses Int
         else: out.append([ch, k])
     return out
 def width(text, fd, fl): return sum(d.textlength(r, font=fd if k else fl) for r, k in runs(text))
-size = 120; fd, fl = fonts(size)
-while any(width(l, fd, fl) > W - 140 for l in lines) and size > 60:
+size = 120 if VERT else 118; fd, fl = fonts(size)
+while any(width(l, fd, fl) > W - (140 if VERT else 200) for l in lines) and size > 50:
     size -= 6; fd, fl = fonts(size)
-lh = int(size * 1.25); y = 960 - lh * len(lines) // 2
+lh = int(size * 1.25); y = (960 if VERT else H // 2 + 50) - lh * len(lines) // 2
 glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
 for l in lines:
     x = (W - width(l, fd, fl)) / 2
@@ -46,9 +47,10 @@ for l in lines:
         x += d.textlength(' ', font=fl)
     y += lh
 im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(18)))
-iy = 960 - lh * len(lines) // 2 - 260          # icon sits above the title, inside the grid-safe area
-icon = Image.open(f"{a.kit}/{CH['icon']}").convert('RGBA').resize((180, 180), Image.LANCZOS)
-ring = Image.new('RGBA', (192, 192), (0, 0, 0, 0)); ImageDraw.Draw(ring).ellipse((0, 0, 191, 191), outline=acc + (255,), width=5)
-im.alpha_composite(icon, (W // 2 - 90, iy)); im.alpha_composite(ring, (W // 2 - 96, iy - 6))
+S = 180 if VERT else 120
+iy = (960 if VERT else H // 2 + 50) - lh * len(lines) // 2 - S - (80 if VERT else 40)   # icon sits above the title
+icon = Image.open(f"{a.kit}/{CH['icon']}").convert('RGBA').resize((S, S), Image.LANCZOS)
+ring = Image.new('RGBA', (S + 12, S + 12), (0, 0, 0, 0)); ImageDraw.Draw(ring).ellipse((0, 0, S + 11, S + 11), outline=acc + (255,), width=5)
+im.alpha_composite(icon, (W // 2 - S // 2, iy)); im.alpha_composite(ring, (W // 2 - S // 2 - 6, iy - 6))
 im.convert('RGB').save(a.out, quality=92)
 print('wrote', a.out)

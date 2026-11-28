@@ -1,13 +1,17 @@
-// Mood reel: music-only channels (SmoothSaint-Mystic, SmoothSaint, Strings of Life).
-// Everything comes from spec.json: look, text cards, beat grid, CTA time. 1080x1920.
+// Mood video: music-led channels. Works as a 9:16 reel/short, a 16:9 full-length video (whole songs), or 1:1.
+// Everything comes from spec.json: look, text cards, lyrics, title card, beat grid, audio bands, CTA time.
 import { W, H, PAL, font, rgba, rr, glow, clamp, lerp, seg, ss, eo, eio, hash, TAU } from './engine.js';
 import * as B from './brand.js';
 
-let SP = null, IMG = null, GRAIN = [];
+let SP = null, IMG = null, GRAIN = [], BANDS = null, LYR = [];
 export let DUR = 20;
-export function setSpec(sp, img) {
-  SP = sp; IMG = img; DUR = sp.dur;
-  // pre-baked grain tiles (cheap per frame)
+const V = B.FMT === 'vertical';
+// layout per format (vertical numbers are the reel design; landscape/square place things for a 1080-high frame)
+const L = V ? { artCy: 820, art: 560, textY: { cosmic: 1300, other: 900 }, lyrY: 1330, sunY: 1240, hills: [1330, 1420, 1520], ts: 1 }
+            : { artCy: H * 0.40, art: Math.min(460, H * 0.44), textY: { cosmic: H * 0.84, other: H * 0.5 }, lyrY: H * 0.84, sunY: H * 0.6, hills: [H * 0.68, H * 0.74, H * 0.8], ts: 0.82 };
+
+export function setSpec(sp, img, bands, lyrics) {
+  SP = sp; IMG = img; DUR = sp.dur; BANDS = bands; LYR = lyrics || [];
   for (let k = 0; k < 4; k++) {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), d = x.createImageData(256, 256);
     for (let i = 0; i < d.data.length; i += 4) { const v = hash(i * 0.37 + k * 911) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 22; }
@@ -15,12 +19,19 @@ export function setSpec(sp, img) {
   }
 }
 const A2 = () => B.CH.accent2 || PAL.accent;
-/** beat envelope: 1 on the beat, decays to 0 before the next */
-function beat(t, k = 7) {
+/** beat envelope from bpm: 1 on the beat, decays before the next */
+function beatGrid(t, k = 7) {
   if (!SP.bpm) return 0; const p = 60 / SP.bpm, x = (t - (SP.beat_offset || 0)) / p;
   if (x < 0) return 0; return Math.exp(-k * (x - Math.floor(x)) * p);
 }
-const bar = t => SP.bpm ? Math.floor((t - (SP.beat_offset || 0)) / (240 / SP.bpm)) : 0;
+/** audio bands from kit/bands.py: spectrum (0..100 per bin) + rms + bass per frame */
+function frameAt(t) { if (!BANDS) return null; return Math.floor(clamp(t * BANDS.fps, 0, BANDS.rms.length - 1)); }
+function rms(t) { const i = frameAt(t); return i == null ? 0 : BANDS.rms[i] / 100; }
+function bass(t) { const i = frameAt(t); return i == null ? 0 : BANDS.bass[i] / 100; }
+function spectrum(t) { const i = frameAt(t); return i == null ? null : BANDS.spec[i]; }
+/** combined pulse: audio bass hits when we have bands, else the bpm grid */
+const pulse = t => BANDS ? Math.max(bass(t) ** 1.5, 0.6 * beatGrid(t)) : beatGrid(t);
+const energy = t => BANDS ? rms(t) : 0.5;
 
 export function buildEvents() { return []; }
 
@@ -30,17 +41,17 @@ export function renderFilm(g, t) {
   const ctaAt = SP.cta_at ?? DUR - 4;
   if (t >= ctaAt) { B.cta(g, t, ctaAt, { dark: SP.look !== 'light' }); return; }
   ({ cosmic, sunset, calm, image, light: calm })[SP.look || 'calm'](g, t);
-  cards(g, t);
+  if (SP.visualizer) visualizer(g, t);
+  titleCard(g, t); cards(g, t); lyrics(g, t);
   grain(g, t);
   B.icon(g, seg(t, 0.2, 0.8));
-  // CRT-off into the CTA
   const p = seg(t, ctaAt - 0.12, ctaAt);
   if (p > 0) { g.fillStyle = `rgba(4,4,8,${ss(p)})`; g.fillRect(0, 0, W, H); }
 }
 
 // ── looks ──
 function vgrad(g, stops) { const gr = g.createLinearGradient(0, 0, 0, H); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-function vignette(g, k = 0.6) { const gr = g.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.5, H * 0.8); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function vignette(g, k = 0.6) { const gr = g.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.35, W / 2, H * 0.5, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
 function grain(g, t) { const f = Math.floor(t * 24) % 4; g.save(); g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(GRAIN[f], 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
 function stars(g, t, n = 160, drift = 6) {
   for (let i = 0; i < n; i++) {
@@ -51,8 +62,8 @@ function stars(g, t, n = 160, drift = 6) {
 }
 function centreArt(g, t, cy, size, ring = true) {
   if (!IMG) return;
-  const b = beat(t), s = size * (1 + 0.015 * b + 0.02 * Math.sin(t * 0.4)), a = seg(t, 0, 1.2);
-  glow(g, W / 2, cy, size * 0.9, PAL.accent, (0.22 + 0.25 * b) * a);
+  const b = pulse(t), s = size * (1 + 0.02 * b + 0.02 * Math.sin(t * 0.4)), a = seg(t, 0, 1.2);
+  glow(g, W / 2, cy, size * 0.9, PAL.accent, (0.2 + 0.3 * b) * a);
   g.save(); g.globalAlpha = a; g.beginPath(); g.arc(W / 2, cy, s / 2, 0, TAU); g.clip();
   const ir = IMG.width / IMG.height, dw = ir > 1 ? s * ir : s, dh = ir > 1 ? s : s / ir;
   g.drawImage(IMG, W / 2 - dw / 2, cy - dh / 2, dw, dh); g.restore();
@@ -60,53 +71,49 @@ function centreArt(g, t, cy, size, ring = true) {
 }
 function cosmic(g, t) {
   vgrad(g, [[0, '#05040E'], [0.55, '#0D0826'], [1, '#04030A']]);
-  glow(g, W / 2, 820, 900, PAL.accent, 0.18); glow(g, W / 2, 820, 420, A2(), 0.10);
-  stars(g, t);
-  const b = beat(t), cy = 820;
-  // rings expanding on every beat
-  if (SP.bpm) {
-    const p = 60 / SP.bpm;
+  const cy = L.artCy, e = energy(t);
+  glow(g, W / 2, cy, Math.max(W, H) * 0.5, PAL.accent, 0.14 + 0.1 * e); glow(g, W / 2, cy, L.art * 0.8, A2(), 0.08 + 0.08 * e);
+  stars(g, t, V ? 160 : 220);
+  const b = pulse(t);
+  if (SP.bpm || BANDS) {
+    const p = SP.bpm ? 60 / SP.bpm : 0.5;
     for (let k = 0; k < 4; k++) {
-      const age = ((t - (SP.beat_offset || 0)) % p) / p + k; const r = 260 + age * 210, al = Math.max(0, 0.5 - age * 0.13);
+      const age = ((t - (SP.beat_offset || 0)) % p) / p + k, r = L.art * 0.46 + age * L.art * 0.38, al = Math.max(0, 0.5 - age * 0.13) * (0.5 + e);
       g.save(); g.strokeStyle = rgba(k % 2 ? A2() : PAL.accent, al); g.lineWidth = 3; g.shadowColor = PAL.accent; g.shadowBlur = 18; g.beginPath(); g.arc(W / 2, cy, r, 0, TAU); g.stroke(); g.restore();
     }
   }
-  // sacred geometry: slow triangle + hexagram
-  g.save(); g.translate(W / 2, cy); g.rotate(t * 0.05); g.strokeStyle = rgba(PAL.accent, 0.35 + 0.3 * b); g.lineWidth = 2; g.shadowColor = PAL.accent; g.shadowBlur = 16;
-  for (const rot of [0, Math.PI]) { g.beginPath(); for (let i = 0; i <= 3; i++) { const a = rot + i * TAU / 3 - Math.PI / 2; const x = Math.cos(a) * 470, y = Math.sin(a) * 470; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
-  g.beginPath(); g.arc(0, 0, 470, 0, TAU); g.stroke(); g.restore();
-  // rising particles
-  for (let i = 0; i < 70; i++) {
-    const x = hash(i * 5.3) * W + Math.sin(t + i) * 12, y = H - ((t * (40 + hash(i) * 80) + hash(i * 2.2) * H) % H), r = 1.5 + hash(i * 4) * 3;
+  const R = L.art * 0.84;
+  g.save(); g.translate(W / 2, cy); g.rotate(t * 0.05); g.strokeStyle = rgba(PAL.accent, 0.3 + 0.35 * b); g.lineWidth = 2; g.shadowColor = PAL.accent; g.shadowBlur = 16;
+  for (const rot of [0, Math.PI]) { g.beginPath(); for (let i = 0; i <= 3; i++) { const a = rot + i * TAU / 3 - Math.PI / 2; const x = Math.cos(a) * R, y = Math.sin(a) * R; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); g.restore();
+  for (let i = 0; i < (V ? 70 : 90); i++) {
+    const x = hash(i * 5.3) * W + Math.sin(t + i) * 12, y = H - ((t * (40 + hash(i) * 80) * (0.7 + e) + hash(i * 2.2) * H) % H), r = 1.5 + hash(i * 4) * 3;
     g.globalAlpha = 0.5 * (y / H); g.fillStyle = i % 3 ? PAL.accent : A2(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   }
   g.globalAlpha = 1;
-  centreArt(g, t, cy, 560);
+  centreArt(g, t, cy, L.art);
   vignette(g, 0.55);
 }
 function sunset(g, t) {
   const acc = PAL.accent;
   vgrad(g, [[0, '#120A14'], [0.42, '#3A1C24'], [0.62, rgba(acc, 0.85)], [0.72, '#F6D29A'], [1, '#1A0F0A']]);
-  const sy = 1240 + Math.sin(t * 0.2) * 6; glow(g, W / 2, sy, 520, '#FFD9A0', 0.35); g.fillStyle = 'rgba(255,226,180,.92)'; g.beginPath(); g.arc(W / 2, sy, 130, 0, TAU); g.fill();
-  // layered hills (parallax)
-  [['#2A1418', 1330, 40, 0.15], ['#1C0E10', 1420, 60, 0.3], ['#0E0708', 1520, 80, 0.5]].forEach(([c, y0, amp, sp], k) => {
+  const sy = L.sunY + Math.sin(t * 0.2) * 6, sr = V ? 130 : 110; glow(g, W / 2, sy, sr * 4, '#FFD9A0', 0.3 + 0.15 * energy(t)); g.fillStyle = 'rgba(255,226,180,.92)'; g.beginPath(); g.arc(W / 2, sy, sr, 0, TAU); g.fill();
+  [['#2A1418', L.hills[0], 40, 0.15], ['#1C0E10', L.hills[1], 60, 0.3], ['#0E0708', L.hills[2], 80, 0.5]].forEach(([c, y0, amp, sp], k) => {
     g.fillStyle = c; g.beginPath(); g.moveTo(0, H);
     for (let x = 0; x <= W; x += 20) g.lineTo(x, y0 + Math.sin(x * 0.006 + k * 2 + t * sp * 0.2) * amp + Math.sin(x * 0.017 + k) * amp * 0.3);
     g.lineTo(W, H); g.fill();
   });
-  // light leak sweep
-  const lx = (t * 60) % (W + 800) - 400; const gr = g.createRadialGradient(lx, 500, 0, lx, 500, 500); gr.addColorStop(0, 'rgba(255,180,120,.18)'); gr.addColorStop(1, 'rgba(255,180,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const lx = (t * 60) % (W + 800) - 400, gr = g.createRadialGradient(lx, H * 0.26, 0, lx, H * 0.26, 500); gr.addColorStop(0, 'rgba(255,180,120,.18)'); gr.addColorStop(1, 'rgba(255,180,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   if (IMG) image(g, t, true);
   vignette(g, 0.5);
 }
 function calm(g, t) {
   const light = SP.look === 'light';
   if (light) vgrad(g, [[0, '#FBF7FD'], [1, '#EFE6F6']]); else vgrad(g, [[0, B.CH.bg || '#0B0710'], [0.5, '#140A1E'], [1, '#07040B']]);
-  glow(g, W * 0.3, 700, 700, PAL.accent, light ? 0.10 : 0.16); glow(g, W * 0.75, 1300, 600, A2(), light ? 0.08 : 0.12);
-  // drifting bokeh
+  glow(g, W * 0.3, H * 0.36, 700, PAL.accent, light ? 0.10 : 0.16); glow(g, W * 0.75, H * 0.68, 600, A2(), light ? 0.08 : 0.12);
   for (let i = 0; i < 26; i++) {
     const r = 30 + hash(i * 2.7) * 90, x = (hash(i * 6.1) * W + t * (6 + hash(i) * 14)) % (W + 2 * r) - r, y = hash(i * 8.3) * H + Math.sin(t * 0.3 + i) * 30;
-    g.globalAlpha = (light ? 0.10 : 0.08) + 0.06 * beat(t); g.fillStyle = i % 2 ? PAL.accent : A2(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.globalAlpha = (light ? 0.10 : 0.08) + 0.06 * pulse(t); g.fillStyle = i % 2 ? PAL.accent : A2(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   }
   g.globalAlpha = 1;
   if (IMG) image(g, t, true);
@@ -114,45 +121,84 @@ function calm(g, t) {
 }
 function image(g, t, overlay = false) {
   if (!IMG) { calm(g, t); return; }
-  const k = 1.08 + 0.06 * (t / DUR) + 0.008 * beat(t), ir = IMG.width / IMG.height;
+  const k = 1.08 + 0.06 * (t / DUR) + 0.01 * pulse(t), ir = IMG.width / IMG.height;
   let dw = W * k, dh = dw / ir; if (dh < H * k) { dh = H * k; dw = dh * ir; }
   g.save(); g.globalAlpha = overlay ? 0.55 : 1; g.drawImage(IMG, W / 2 - dw / 2, H / 2 - dh / 2 + Math.sin(t * 0.15) * 10, dw, dh); g.restore();
   g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(0, 0, W, H);
   if (!overlay) vignette(g, 0.6);
 }
 
-// ── text cards ──
-// spec.texts: [{t0, t1, text, size?, y?, font?: 'serif'|'ui'|'deva'|'devaSerif', accent?: 'word', words?: true}]
+// ── audio-reactive spectrum: a ring around the art (cosmic) or bars along the bottom (other looks) ──
+function visualizer(g, t) {
+  const sp = spectrum(t); if (!sp) return;
+  const n = sp.length, a = seg(t, 0.5, 1.5);
+  g.save(); g.globalAlpha = a; g.shadowColor = PAL.accent; g.shadowBlur = 14;
+  if (SP.look === 'cosmic') {
+    const r0 = L.art / 2 + 22;
+    for (let i = 0; i < n * 2; i++) {                       // mirrored ring
+      const v = sp[i < n ? i : 2 * n - 1 - i] / 100, ang = i / (n * 2) * TAU - Math.PI / 2, len = 6 + v * L.art * 0.32;
+      g.strokeStyle = rgba(i % 2 ? A2() : PAL.accent, 0.55 + 0.45 * v); g.lineWidth = V ? 6 : 5;
+      g.beginPath(); g.moveTo(W / 2 + Math.cos(ang) * r0, L.artCy + Math.sin(ang) * r0); g.lineTo(W / 2 + Math.cos(ang) * (r0 + len), L.artCy + Math.sin(ang) * (r0 + len)); g.stroke();
+    }
+  } else {
+    const bw = (W - 160) / n, y0 = V ? 1660 : H - 40;
+    for (let i = 0; i < n; i++) { const v = sp[i] / 100, h = 4 + v * (V ? 160 : 120); g.fillStyle = rgba(i % 2 ? A2() : PAL.accent, 0.5 + 0.5 * v); rr(g, 80 + i * bw + 2, y0 - h, bw - 4, h, 3); g.fill(); }
+  }
+  g.restore();
+}
+
+// ── text ──
+function wrapLines(g, text, px, wt, fam, maxW) {
+  g.save(); g.font = font(px, wt, fam); const out = []; let cur = '';
+  for (const w of text.split(' ')) { const nx = cur ? cur + ' ' + w : w; if (g.measureText(nx).width > maxW && cur) { out.push(cur); cur = w; } else cur = nx; }
+  out.push(cur); g.restore(); return out;
+}
+function drawWords(g, t, c, y0, px, wt, fam, light) {
+  const lines = wrapLines(g, c.text, px, wt, fam, W - (V ? 160 : 360)), lh = px * 1.32, out = 1 - seg(t, c.t1, c.t1 + 0.4); let wi = 0;
+  lines.forEach((ln, li) => {
+    const y = y0 + (li - (lines.length - 1) / 2) * lh;
+    g.save(); g.font = font(px, wt, fam); const lw = g.measureText(ln).width; g.restore();
+    let x = W / 2 - lw / 2;
+    for (const w of ln.split(' ')) {
+      const tw0 = c.words === false ? c.t0 : c.t0 + wi * (c.stagger ?? 0.12);
+      const a = seg(t, tw0, tw0 + 0.35) * out * (c.alpha ?? 1), rise = (1 - eo(seg(t, tw0, tw0 + 0.45))) * 18;
+      const isAcc = c.accent && w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase() === c.accent.toLowerCase();
+      g.save(); g.font = font(px, wt, fam); const ww = g.measureText(w + ' ').width;
+      g.globalAlpha = a; g.textBaseline = 'alphabetic';
+      g.shadowColor = light ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.65)'; g.shadowBlur = 18;
+      g.fillStyle = isAcc ? PAL.accent : (c.color || (light ? '#1A1420' : '#FFFFFF'));
+      if (isAcc) { g.shadowColor = rgba(PAL.accent, 0.8); g.shadowBlur = 26; }
+      g.fillText(w, x, y + rise); g.restore();
+      x += ww; wi++;
+    }
+  });
+}
+const famFor = (c, def = 'serif') => c.font || (/[ऀ-ॿ]/.test(c.text) ? 'deva' : def);
+const wtFor = f => f === 'serif' ? 600 : f === 'devaSerif' ? 400 : 700;
+// spec.texts: [{t0, t1, text, size?, y?, font?, accent?, words?, stagger?}]
 function cards(g, t) {
   const light = SP.look === 'light';
   for (const c of SP.texts || []) {
     if (t < c.t0 - 0.05 || t > c.t1 + 0.4) continue;
-    const out = 1 - seg(t, c.t1, c.t1 + 0.4), px = c.size || 64, y0 = c.y ?? (SP.look === 'cosmic' ? 1300 : 900);
-    const fam = c.font || (/[ऀ-ॿ]/.test(c.text) ? 'deva' : 'serif');
-    const wt = fam === 'serif' ? 600 : fam === 'devaSerif' ? 400 : 700;
-    // wrap into lines that fit
-    g.save(); g.font = font(px, wt, fam);
-    const lines = []; let cur = '';
-    for (const w of c.text.split(' ')) { const nx = cur ? cur + ' ' + w : w; if (g.measureText(nx).width > W - 160 && cur) { lines.push(cur); cur = w; } else cur = nx; }
-    lines.push(cur); g.restore();
-    const lh = px * 1.32; let wi = 0;
-    lines.forEach((ln, li) => {
-      const y = y0 + (li - (lines.length - 1) / 2) * lh;
-      g.save(); g.font = font(px, wt, fam); const lw = g.measureText(ln).width; g.restore();
-      let x = W / 2 - lw / 2;
-      for (const w of ln.split(' ')) {
-        const tw0 = c.words === false ? c.t0 : c.t0 + wi * (c.stagger ?? 0.12);
-        // on a beat grid, words land on beats
-        const a = seg(t, tw0, tw0 + 0.35) * out, rise = (1 - eo(seg(t, tw0, tw0 + 0.45))) * 18;
-        const isAcc = c.accent && w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase() === c.accent.toLowerCase();
-        g.save(); g.font = font(px, wt, fam); const ww = g.measureText(w + ' ').width;
-        g.globalAlpha = a; g.textBaseline = 'alphabetic';
-        g.shadowColor = light ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.65)'; g.shadowBlur = 18;
-        g.fillStyle = isAcc ? PAL.accent : (light ? '#1A1420' : '#FFFFFF');
-        if (isAcc) { g.shadowColor = rgba(PAL.accent, 0.8); g.shadowBlur = 26; }
-        g.fillText(w, x, y + rise); g.restore();
-        x += ww; wi++;
-      }
-    });
+    const f = famFor(c); drawWords(g, t, c, c.y ?? L.textY[SP.look === 'cosmic' ? 'cosmic' : 'other'], (c.size || 64) * L.ts, wtFor(f), f, light);
   }
+}
+// spec.title_card: {title, subtitle?, t0?, t1?}: song title at the start of a full video
+function titleCard(g, t) {
+  const c = SP.title_card; if (!c) return;
+  const t0 = c.t0 ?? 0.6, t1 = c.t1 ?? 6, a = Math.min(seg(t, t0, t0 + 0.8), 1 - seg(t, t1 - 0.8, t1)); if (a <= 0) return;
+  const y = SP.look === 'cosmic' ? L.textY.cosmic - (V ? 40 : 30) : H * 0.46, light = SP.look === 'light';
+  B.text(g, c.title, W / 2, y + (1 - eo(seg(t, t0, t0 + 1))) * 20, (V ? 84 : 76), 600, light ? '#1A1420' : '#FFFFFF', 'center', 'serif', a, 0.35);
+  if (c.subtitle) B.text(g, c.subtitle, W / 2, y + (V ? 70 : 60), V ? 34 : 30, 500, PAL.accent, 'center', 'mono', a * seg(t, t0 + 0.5, t0 + 1.2), 0.6);
+}
+// lyrics (the creator's own songs only): current line + next line dimmed
+function lyrics(g, t) {
+  if (!LYR.length) return;
+  let i = -1; for (let k = 0; k < LYR.length; k++) if (LYR[k].t <= t) i = k;
+  if (i < 0) return;
+  const cur = LYR[i], nxt = LYR[i + 1], end = Math.min(nxt ? nxt.t : cur.t + 6, cur.t + 8);
+  if (!cur.text) return;
+  const light = SP.look === 'light', px = (V ? 60 : 52), f = famFor(cur, 'serif');
+  drawWords(g, t, { t0: cur.t, t1: end - 0.25, text: cur.text, stagger: Math.min(0.18, (end - cur.t) * 0.5 / Math.max(1, cur.text.split(' ').length)) }, L.lyrY, px, wtFor(f), f, light);
+  if (nxt && nxt.text && nxt.t - t < 3) B.text(g, nxt.text, W / 2, L.lyrY + px * (V ? 1.7 : 1.5), px * 0.6, 500, light ? 'rgba(26,20,32,.45)' : 'rgba(255,255,255,.38)', 'center', 'serif', seg(t, cur.t + 0.3, cur.t + 0.8));
 }

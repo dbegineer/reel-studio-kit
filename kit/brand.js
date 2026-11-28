@@ -6,6 +6,9 @@
 import { W, H, PAL, font, rgba, rr, toast, glow, clamp, lerp, seg, eo, back, TAU } from './engine.js';
 
 export let CH = null, ICON = null, LOGO = null;
+/** layout family: 'vertical' (9:16 reel/short), 'landscape' (16:9 full video), 'square' */
+export const FMT = H > W * 1.2 ? 'vertical' : (W > H * 1.2 ? 'landscape' : 'square');
+const V = FMT === 'vertical';
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 export async function loadBrand(id, root = './kit') {
@@ -29,7 +32,8 @@ export function text(g, s, x, y, px, wt = 500, color = PAL.text, align = 'left',
 }
 
 /** round channel icon, top-right (clear of Instagram's top bar) */
-export function icon(g, a = 1, x = 868, y = 140, s = 128) {
+export function icon(g, a = 1, x, y, s) {
+  s ??= V ? 128 : 104; x ??= W - (V ? 84 : 56) - s; y ??= V ? 140 : 48;     // reels: clear of IG's top bar; landscape: top-right like a TV bug
   if (!ICON || a <= 0) return;
   g.save(); g.globalAlpha = a; g.shadowColor = rgba(PAL.accent, 0.5); g.shadowBlur = 24;
   g.beginPath(); g.arc(x + s / 2, y + s / 2, s / 2, 0, TAU); g.fillStyle = '#000'; g.fill(); g.shadowColor = 'transparent';
@@ -42,10 +46,10 @@ export function progress(g, step, n = 5, a = 1) {
   if (a <= 0 || step <= 0) return;
   const w = Math.min(40, (220 - (n - 1) * 5) / n);
   for (let i = 0; i < n; i++) {
-    const x = 996 - (n - i) * (w + 5) + 5, on = i < step, cur = i === step - 1;
+    const x = W - (V ? 84 : 56) - (n - i) * (w + 5) + 5, on = i < step, cur = i === step - 1;
     g.save(); g.globalAlpha = a; g.fillStyle = on ? PAL.accent : PAL.surf3;
     if (cur) { g.shadowColor = rgba(PAL.accent, 0.9); g.shadowBlur = 14; }
-    rr(g, x, 300, w, 6, 3); g.fill(); g.restore();
+    rr(g, x, V ? 300 : 172, w, 6, 3); g.fill(); g.restore();
   }
 }
 
@@ -69,10 +73,11 @@ export function subtitles(g, t, px = 38) {
     if (t < a - 0.05 || t > b + 0.08) continue;
     const k = Math.min(seg(t, a - 0.05, a + 0.03), 1 - seg(t, b, b + 0.08));
     g.save(); g.font = font(px, 500, fam(s)); const fits = g.measureText(s).width < W - 280; g.restore();
-    if (fits) { toast(g, s, k, { y: 1508, px }); continue; }
+    const yb = V ? 1508 : H - 70, ya = V ? 1420 : H - 150;           // reels: above IG caption area; landscape: lower third
+    if (fits) { toast(g, s, k, { y: yb, px }); continue; }
     const w = s.split(' '); let best = 1, bd = 1e9;
     for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } }
-    toast(g, w.slice(0, best).join(' '), k, { y: 1420, px }); toast(g, w.slice(best).join(' '), k, { y: 1508, px });
+    toast(g, w.slice(0, best).join(' '), k, { y: ya, px }); toast(g, w.slice(best).join(' '), k, { y: yb, px });
   }
 }
 
@@ -82,7 +87,11 @@ export function cta(g, t, t0, o = {}) {
   const TXT = dark ? '#FFFFFF' : '#1A1420', SUB = dark ? '#B8BCC8' : '#4A4452';
   g.save(); g.beginPath(); const hh = lerp(8, H, e); g.rect(0, H / 2 - hh / 2, W, hh); g.clip();
   if (o.bg !== false) { g.fillStyle = dark ? CH.bg : '#FBF8FD'; g.fillRect(0, 0, W, H); }
-  glow(g, W / 2, 880, 620, PAL.accent, dark ? 0.16 : 0.10);
+  glow(g, W / 2, V ? 880 : H * 0.48, V ? 620 : 520, PAL.accent, dark ? 0.16 : 0.10);
+  // the card is laid out in a 1080-wide reel design space; landscape/square scale it to fit and centre it
+  const k = V ? 1 : Math.min(0.84, H / 1290), top = V ? 0 : (H - 1150 * k) / 2 - 300 * k;
+  g.save(); g.translate(W / 2 - 540 * k, top); g.scale(k, k);
+  { const W = 1080;      // block scope: shadows the canvas width only inside the card
   // logo (round) with accent ring
   const ls = 280, la = seg(t, t0 + 0.2, t0 + 0.6), ly = 360 + (1 - e) * 30;
   if (la > 0) {
@@ -109,5 +118,7 @@ export function cta(g, t, t0, o = {}) {
     g.save(); g.globalAlpha = clamp(a4 * 2); g.fillStyle = '#fff'; const lx = W / 2 - (w0 + w1) / 2;
     g.font = font(46, 700); g.fillText(parts[0], lx, y + 66); if (parts[1]) { g.font = font(44, 500, 'mono'); g.fillText(parts[1], lx + w0, y + 65); } g.restore();
   }
-  g.restore();
+  }
+  g.restore();          // design-space transform
+  g.restore();          // reveal clip
 }
