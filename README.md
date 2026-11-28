@@ -22,6 +22,8 @@ kit/timing.py          lines.json + voice durations → timing.json (every visua
 kit/mix.py             VO + ducked bed (synth score | his track from a start time | silent) + foley → WAV (~-14 LUFS)
 kit/bpm.py             tempo + first-beat offset of a song section (numpy only)
 kit/cover.py           1080x1920 cover from a still: blurred frame + big title + icon; Hindi/Latin mixed text
+kit/analyze_video.py   style fingerprint of a sample video: pacing, cuts, palette, light, audio type, tempo, loudness + hook/sheet images
+RESEARCH.md            research sources: vidIQ and free/near-free alternatives (Apify, YouTube Data API, TikTok Creative Center, Gemini free tier)
 kit/fonts/             OFL fonts: Inter, Inter Tight, JetBrains Mono, Noto Sans Devanagari, Tiro Devanagari Hindi, Cormorant
 templates/explainer/   voice-timed explainer skeleton (learnAIwidAragorn)
 templates/mood/        spec-driven music reel: looks cosmic | sunset | calm | light | image; beat pulses; word reveals
