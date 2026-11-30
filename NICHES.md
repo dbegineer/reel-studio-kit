@@ -1,5 +1,7 @@
 # Channel niches: what works (research: vidIQ Instagram + TikTok outliers, Sep–Nov 2026)
 
+**Hashtags:** Instagram caps posts and reels at **5 hashtags** (since Dec 2025). Use 2-3 specific tags (song/artist/topic) + 2-3 channel tags from `channels.json`.
+
 Re-run the research for each new topic (see SKILL step 2); these are the standing patterns.
 Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outliers each.
 
