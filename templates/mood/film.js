@@ -119,13 +119,22 @@ function calm(g, t) {
   if (IMG) image(g, t, true);
   if (!light) vignette(g, 0.5);
 }
+// spec.image_focus: {x, y} 0..1 = which part of the photo stays in frame when cropping (0.5 = centre)
+// spec.dim: darkening 0..1 (default 0.38) · spec.scrim: true or a y in px = soft dark band behind the text
 function image(g, t, overlay = false) {
   if (!IMG) { calm(g, t); return; }
-  const k = 1.08 + 0.06 * (t / DUR) + 0.01 * pulse(t), ir = IMG.width / IMG.height;
+  const z = SP.zoom ?? 0.06, k = 1.02 + z * (t / DUR) + 0.01 * pulse(t), ir = IMG.width / IMG.height;
   let dw = W * k, dh = dw / ir; if (dh < H * k) { dh = H * k; dw = dh * ir; }
-  g.save(); g.globalAlpha = overlay ? 0.55 : 1; g.drawImage(IMG, W / 2 - dw / 2, H / 2 - dh / 2 + Math.sin(t * 0.15) * 10, dw, dh); g.restore();
-  g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(0, 0, W, H);
-  if (!overlay) vignette(g, 0.6);
+  const f = SP.image_focus || {}, fx = f.x ?? 0.5, fy = f.y ?? 0.5;
+  const x = clamp(W / 2 - fx * dw, W - dw, 0), y = clamp(H / 2 - fy * dh, H - dh, 0) + Math.sin(t * 0.15) * 6;
+  g.save(); g.globalAlpha = overlay ? 0.55 : 1; g.drawImage(IMG, x, y, dw, dh); g.restore();
+  g.fillStyle = `rgba(0,0,0,${SP.dim ?? 0.38})`; g.fillRect(0, 0, W, H);
+  if (SP.scrim) {
+    const sy = typeof SP.scrim === 'number' ? SP.scrim : (V ? 760 : H * 0.5), gr = g.createLinearGradient(0, sy - 420, 0, sy + 360);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(0.62, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, sy - 420, W, 780);
+  }
+  if (!overlay) vignette(g, 0.45);
 }
 
 // ── audio-reactive spectrum: a ring around the art (cosmic) or bars along the bottom (other looks) ──
@@ -166,8 +175,9 @@ function drawWords(g, t, c, y0, px, wt, fam, light) {
       g.save(); g.font = font(px, wt, fam); const ww = g.measureText(w + ' ').width;
       g.globalAlpha = a; g.textBaseline = 'alphabetic';
       g.shadowColor = light ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.65)'; g.shadowBlur = 18;
-      g.fillStyle = isAcc ? PAL.accent : (c.color || (light ? '#1A1420' : '#FFFFFF'));
-      if (isAcc) { g.shadowColor = rgba(PAL.accent, 0.8); g.shadowBlur = 26; }
+      const accCol = SP.accent_color === 'accent2' ? A2() : PAL.accent;      // a lighter accent reads better on photos
+      g.fillStyle = isAcc ? accCol : (c.color || (light ? '#1A1420' : '#FFFFFF'));
+      if (isAcc) { g.shadowColor = rgba(accCol, 0.9); g.shadowBlur = 28; }
       g.fillText(w, x, y + rise); g.restore();
       x += ww; wi++;
     }

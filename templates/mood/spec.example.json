@@ -34,6 +34,11 @@
     "visualizer": "true = spectrum ring around the art (cosmic) or bars along the bottom (other looks); needs bands",
     "lyrics": "the creator's OWN songs only: an .lrc file (\"lyrics\": \"song.lrc\") or [{\"t\": 12.5, \"text\": \"...\"}]; times are song times, shifted by track_start",
     "title_card": "{\"title\": \"Song name\", \"subtitle\": \"CHANNEL · ALBUM\", \"t0\": 0.8, \"t1\": 10}: for full videos",
-    "track_start": "seconds into the song where this video starts (also used to shift lyrics)"
+    "track_start": "seconds into the song where this video starts (also used to shift lyrics)",
+    "image_focus": "{\"x\":0.35,\"y\":0.5}: which part of the photo stays in frame when it's cropped to the video's shape (keep the key subject in)",
+    "dim": "photo darkening 0..1 (default 0.38; ~0.15 keeps sunsets glowing)",
+    "scrim": "true (or a y in px): soft dark band behind the text so it reads on bright skies",
+    "accent_color": "\"accent2\" = the channel's lighter accent, more readable on photos",
+    "zoom": "push-in amount over the video (default 0.06)"
   }
 }
