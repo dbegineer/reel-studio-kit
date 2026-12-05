@@ -47,7 +47,7 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "what Aragon is learning about AI + recent AI advancements/news",
+    "niche": "AI lessons Aragon is learning, Claude features and how-tos, and recent AI/tech updates",
     "series": [
       "CCA-F key concepts (Instagram only): simple + accurate, practical example + code, self-sufficient"
     ]
@@ -99,9 +99,13 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "ONLY Aragon's own songs (devotional EDM/trance); he supplies the MP3 + start and end time",
+    "niche": "ONLY Aragon's own songs: Shiva trance/EDM/shloka songs + Hindi & English love songs. He gives the full song or a section (start-end) + lyrics; his lyrics go on screen, synced",
     "track_required": true,
-    "handle_ig_todo": "ask Aragon once, then fill in"
+    "handle_ig_todo": "ask Aragon once, then fill in",
+    "looks": {
+      "shiva": "cosmic",
+      "love": "sunset|calm|image"
+    }
   },
   "smoothsaint": {
     "name": "SmoothSaint",
@@ -149,7 +153,7 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "Aragon's favourite Hindi & English songs",
+    "niche": "Aragon's favourite Hindi & English songs. He gives the song name + music section; Claude writes the hook and scenes matching the song's emotion",
     "handle_ig_todo": "ask Aragon once, then fill in"
   },
   "stringsoflife": {
@@ -198,8 +202,9 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "motivational quote videos",
+    "niche": "Motivational quotes (English) from photos Aragon clicked: real moments turned into life lessons",
     "quote_language": "English only",
     "handle_ig_todo": "ask Aragon once, then fill in"
-  }
+  },
+  "_structure": "Every reel/video: engaging hook (0-3s) -> channel content -> CTA end card"
 }
