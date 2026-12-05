@@ -8,6 +8,14 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 ---
 
 ## learnAIwidAragorn: AI concepts, explained (English, VO)
+
+**Quick brief (read first)**
+- **Motto:** viewers must understand *what is actually happening*, with no doubts left. Teach simply but accurately; one concrete example (the transformer reel used "We sat by the river bank").
+- **Pillars:** (1) what Aragon is learning (concept explainers); (2) recent AI news (what launched, why it matters); (3) **CCA-F key concepts series** (Instagram only): each concept simple but accurate, a practical example + code, self-sufficient so viewers can understand and implement after a couple of watches.
+- **Minimal input → default output:** a topic or concept name → a 35-45 s dark-keynote explainer with English VO, hook + roadmap + bridges, subtitles, progress bar, CTA. ~37 s is a good explainer length.
+- **Voice:** Kokoro `am_michael`; the CTA line says **"follow us"**, not the channel name (the card already shows it).
+- **Proven example:** `examples/transformer-explained/` (hook "Your AI never reads words", 5-step roadmap, "step 4 is the clever bit").
+
 **Audience:** India + global, 18–40, students and working tech people learning AI. Identity: 18 yrs QA → building AI agents, learning in public.
 
 **What breaks out**
@@ -30,6 +38,12 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 ---
 
 ## SmoothSaint-Mystic: devotional EDM / trance (Shiva, Mahadev), music only
+
+**Quick brief (read first)**
+- Only **Aragon's own songs** (Suno-made; playlist "Cosmic Mahadev Vol. 2"). He has his own Suno-lyrics and `chatgpt-image-prompts` skills for song assets.
+- **Minimal input → default output:** MP3 + start/end → a 9:16 reel of that section: `cosmic` look, his art in the centre (or the channel logo art), beat/bass pulses + spectrum ring, one short devotional line, CTA. MP3 + "full song" (+ lyrics LRC) → a 16:9 YouTube video with title card, lyrics, visualizer, end card, 1280x720 thumbnail.
+- **Proven example:** `full_song_test` (landscape cosmic + spectrum ring + LRC lyrics) in this kit's history.
+
 **Audience:** India + diaspora, 18–40, spiritual, likes trance/EDM/meditation music.
 
 **What breaks out**
@@ -46,6 +60,14 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 ---
 
 ## SmoothSaint: favourite Hindi & English songs, music only
+
+**Quick brief (read first)**
+- **What Aragon actually posts (Nov 2026):** AI-illustrated song reels: 8-16 warm watercolour/painterly images of **one consistent Indian couple** expressing emotion (gaze, smile, closeness, embrace), image changes per sung line, lyrics via **Instagram's lyrics sticker**, song added in the IG app.
+- **Minimal input → default output:** song name (+ clip length) → (1) a ChatGPT/Gemini prompt that makes N images of the same couple (emotion only, no literal props; rotate sepia / pastel pink / vermilion / sky blue / golden hour; 9:16; top third clear; no text), (2) once he sends the images, a reel: hook card on frame 1 (top third, not over a face), image per line with slow push-in + grain, credit card, CTA; no audio in the file.
+- **Hook that worked:** "They don't write lyrics like this anymore 🥀". Caption CTA: "Tag the one you'd wait for ❤️" (pattern from a 15× outlier).
+- **Checks before posting:** the audio he adds matches the on-screen lyrics/credit; lyrics stay on for the whole clip; the man's and woman's faces are consistent; 30-40 s beats 60 s.
+- **Copyright:** never type out or render the song's lyrics; IG's sticker shows them. Credit "🎵 Song · Film (Year) · Singers" (verify the version: titles are often shared by several songs).
+
 **Audience:** India, 18–35, shares songs as a mood/relationship statement.
 
 **What breaks out**
@@ -64,6 +86,13 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 ---
 
 ## Strings of Life: motivational quote videos (English), music only
+
+**Quick brief (read first)**
+- **Minimal input → default output:** a photo (+ theme or quote) → a 12-18 s reel: **hook card** (frame 1, Inter bold, e.g. "Read this if you feel behind in life") → quote in 1-2 serif beats (Cormorant, one key word in the light accent `accent2`) → optional closing line → CTA. Use the photo's own metaphor (the city skyline with a crane → "You're not behind. You're under construction.").
+- **Photo settings that worked:** `look: image`, `image_focus` to keep the key subject (the crane) in frame, `dim ≈ 0.14` (keep sunsets glowing), `scrim` behind the text, `accent_color: accent2`, `zoom 0.05`.
+- **Related brand:** Cloudology (sky photography + motivational quotes): his sky photos suit this channel.
+- **Proven example:** "under construction" reel (Dec 2026): hook 0-3 s, two quote beats, "So, keep working on yourself!!", CTA; 18 s.
+
 **Audience:** India + global, 18–35, wants motivation, discipline, self-belief and life lessons; shares quotes as a status.
 **Language:** Aragon presents quotes in **English only**: on screen, cover and caption.
 

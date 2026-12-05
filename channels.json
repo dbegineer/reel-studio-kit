@@ -12,7 +12,7 @@
     "bg": "#06070A",
     "icon": "channels/learnaiwidaragorn/icon.png",
     "logo": "channels/learnaiwidaragorn/logo.png",
-    "length": "30-60s (up to ~110s only for deep concepts, on request)",
+    "length": "35-45s explainers (~37s is good); news 30-45s; longer only for deep concepts on request",
     "cta": {
       "title": "Come learn AI",
       "lines": [
@@ -25,7 +25,7 @@
         "aspects for you 😊"
       ],
       "button": "Follow @learnAIwidAragorn",
-      "vo": "Come learn A.I. with me. Follow Learn A.I. with Aragorn."
+      "vo": "Come learn A.I. with us. Follow us for more."
     },
     "caption": {
       "language": "English (light Hinglish ok)",
@@ -47,7 +47,10 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "what Aragon is learning about AI + recent AI advancements/news"
+    "niche": "what Aragon is learning about AI + recent AI advancements/news",
+    "series": [
+      "CCA-F key concepts (Instagram only): simple + accurate, practical example + code, self-sufficient"
+    ]
   },
   "smoothsaint-mystic": {
     "name": "SmoothSaint Mystic",
@@ -97,7 +100,8 @@
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
     "niche": "ONLY Aragon's own songs (devotional EDM/trance); he supplies the MP3 + start and end time",
-    "track_required": true
+    "track_required": true,
+    "handle_ig_todo": "ask Aragon once, then fill in"
   },
   "smoothsaint": {
     "name": "SmoothSaint",
@@ -111,7 +115,7 @@
     "bg": "#0E0A08",
     "icon": "channels/smoothsaint/icon.png",
     "logo": "channels/smoothsaint/logo.png",
-    "length": "15-40s; song from 0s, loopable",
+    "length": "30-40s; image per sung line; song + lyrics sticker added in the Instagram app",
     "cta": {
       "title": "Songs that stay with you 🎧",
       "lines": [
@@ -145,7 +149,8 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "Aragon's favourite Hindi & English songs"
+    "niche": "Aragon's favourite Hindi & English songs",
+    "handle_ig_todo": "ask Aragon once, then fill in"
   },
   "stringsoflife": {
     "name": "Strings of Life",
@@ -159,7 +164,7 @@
     "bg": "#0B0710",
     "icon": "channels/stringsoflife/icon.png",
     "logo": "channels/stringsoflife/logo.png",
-    "length": "6-20s quote loops by default (research: short loops are re-read and rewatched); 20-45s for two-part quotes",
+    "length": "12-18s: hook card, then the quote in 1-2 beats, optional closing line, CTA",
     "cta": {
       "title": "Connect with life.",
       "lines": [
@@ -194,6 +199,7 @@
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
     "niche": "motivational quote videos",
-    "quote_language": "English only"
+    "quote_language": "English only",
+    "handle_ig_todo": "ask Aragon once, then fill in"
   }
 }
