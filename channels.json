@@ -1,7 +1,7 @@
 {
   "learnaiwidaragorn": {
     "name": "Learn AI wid Aragorn",
-    "handle_ig": "learnAIwidAragorn",
+    "handle_ig": "learnwitharagorn",
     "youtube": "",
     "template": "explainer",
     "voiceover": true,
@@ -24,7 +24,7 @@
         "This channel collates all the different",
         "aspects for you 😊"
       ],
-      "button": "Follow @learnAIwidAragorn",
+      "button": "Follow @learnwitharagorn",
       "vo": "Come learn A.I. with us. Follow us for more."
     },
     "caption": {
@@ -54,7 +54,7 @@
   },
   "smoothsaint-mystic": {
     "name": "SmoothSaint Mystic",
-    "handle_ig": "",
+    "handle_ig": "smoothsaint.mystic",
     "youtube": "Smoothsaint.mystic",
     "template": "mood",
     "voiceover": false,
@@ -101,7 +101,6 @@
     },
     "niche": "ONLY Aragon's own songs: Shiva trance/EDM/shloka songs + Hindi & English love songs. He gives the full song or a section (start-end) + lyrics; his lyrics go on screen, synced",
     "track_required": true,
-    "handle_ig_todo": "ask Aragon once, then fill in",
     "looks": {
       "shiva": "cosmic",
       "love": "sunset|calm|image"
@@ -109,7 +108,7 @@
   },
   "smoothsaint": {
     "name": "SmoothSaint",
-    "handle_ig": "",
+    "handle_ig": "smoothsaintplaylist",
     "youtube": "",
     "template": "mood",
     "voiceover": false,
@@ -130,7 +129,7 @@
       "sub": [
         "Save this for your playlist 🤍"
       ],
-      "button": "Follow SmoothSaint",
+      "button": "Follow @smoothsaintplaylist",
       "vo": ""
     },
     "caption": {
@@ -153,12 +152,11 @@
       ],
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
-    "niche": "Aragon's favourite Hindi & English songs. He gives the song name + music section; Claude writes the hook and scenes matching the song's emotion",
-    "handle_ig_todo": "ask Aragon once, then fill in"
+    "niche": "Aragon's favourite Hindi & English songs. He gives the song name + music section; Claude writes the hook and scenes matching the song's emotion"
   },
   "stringsoflife": {
     "name": "Strings of Life",
-    "handle_ig": "",
+    "handle_ig": "s.t.r.i.n.g.s.of.l.i.f.e",
     "youtube": "",
     "template": "mood",
     "voiceover": false,
@@ -203,8 +201,7 @@
       "hashtag_rule": "Instagram allows max 5 hashtags per post/reel (since Dec 2025): 2-3 topic/song-specific + 2-3 from hashtags_core/pool. Targeted beats generic."
     },
     "niche": "Motivational quotes (English) from photos Aragon clicked: real moments turned into life lessons",
-    "quote_language": "English only",
-    "handle_ig_todo": "ask Aragon once, then fill in"
+    "quote_language": "English only"
   },
   "_structure": "Every reel/video: engaging hook (0-3s) -> channel content -> CTA end card"
 }
