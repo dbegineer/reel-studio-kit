@@ -10,16 +10,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 ap = argparse.ArgumentParser()
 ap.add_argument('still'); ap.add_argument('title'); ap.add_argument('channel'); ap.add_argument('out')
 ap.add_argument('--kit', default='.'); ap.add_argument('--accent-word', default=''); ap.add_argument('--size', default='1080x1920')
+ap.add_argument('--blur', type=float, default=None)    # real photos/footage: 0-3 keeps the moment visible
+ap.add_argument('--dim', type=float, default=None)     # brightness factor 0-1 (default 0.40 vertical)
+ap.add_argument('--accent2', action='store_true')      # use the channel's light accent (matches accent_color: accent2)
 a = ap.parse_args()
 CH = json.load(open(f'{a.kit}/channels.json'))[a.channel]
 W, H = map(int, a.size.split('x')); VERT = H > W
 im = Image.open(a.still).convert('RGB').resize((W, H))
-im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(16 if VERT else 6))).enhance(0.40 if VERT else 0.55).convert('RGBA')   # soft background: no competing text
+bl = a.blur if a.blur is not None else (16 if VERT else 6); dm = a.dim if a.dim is not None else (0.40 if VERT else 0.55)
+im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(bl)) if bl > 0 else im).enhance(dm).convert('RGBA')   # soft background: no competing text
 d = ImageDraw.Draw(im)
 deva = any('ऀ' <= ch <= 'ॿ' for ch in a.title)
 F = f'{a.kit}/kit/fonts/'
 def load(name, size): return ImageFont.truetype(F + name, size)
-acc = tuple(int(CH['accent'][i:i + 2], 16) for i in (1, 3, 5))
+ac = CH.get('accent2') if a.accent2 and CH.get('accent2') else CH['accent']   # light accent when asked
+acc = tuple(int(ac[i:i + 2], 16) for i in (1, 3, 5))
 lines = a.title.split('|')
 isd = lambda ch: '\u0900' <= ch <= '\u097F'
 def fonts(size): return load('NotoSansDevanagari-Bold.ttf', size), load('Inter-Bold.otf', size)

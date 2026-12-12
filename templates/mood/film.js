@@ -37,13 +37,17 @@ export function buildEvents() { return []; }
 
 export function renderFilm(g, t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);           // clear: some looks use translucent gradients
+  const M = SP.look === 'matte';                          // matte = overlay for real footage (see kit/footage.sh)
+  g.fillStyle = M ? (SP.matte_bg || '#000') : '#000'; g.fillRect(0, 0, W, H);  // clear: some looks use translucent gradients
   const ctaAt = SP.cta_at ?? DUR - 4;
-  if (t >= ctaAt) { B.cta(g, t, ctaAt, { dark: SP.look !== 'light' }); return; }
-  ({ cosmic, sunset, calm, image, light: calm })[SP.look || 'calm'](g, t);
+  if (t >= ctaAt) {
+    if (M) { g.fillStyle = '#040408'; g.fillRect(0, 0, W, H); }  // keep the footage hidden while the end card opens
+    B.cta(g, t, ctaAt, { dark: SP.look !== 'light' }); return;
+  }
+  ({ cosmic, sunset, calm, image, matte, light: calm })[SP.look || 'calm'](g, t);
   if (SP.visualizer) visualizer(g, t);
   titleCard(g, t); cards(g, t); lyrics(g, t);
-  grain(g, t);
+  if (!M) grain(g, t);                                     // footage has its own grain
   B.icon(g, seg(t, 0.2, 0.8));
   const p = seg(t, ctaAt - 0.12, ctaAt);
   if (p > 0) { g.fillStyle = `rgba(4,4,8,${ss(p)})`; g.fillRect(0, 0, W, H); }
@@ -129,12 +133,19 @@ function image(g, t, overlay = false) {
   const x = clamp(W / 2 - fx * dw, W - dw, 0), y = clamp(H / 2 - fy * dh, H - dh, 0) + Math.sin(t * 0.15) * 6;
   g.save(); g.globalAlpha = overlay ? 0.55 : 1; g.drawImage(IMG, x, y, dw, dh); g.restore();
   g.fillStyle = `rgba(0,0,0,${SP.dim ?? 0.38})`; g.fillRect(0, 0, W, H);
-  if (SP.scrim) {
-    const sy = typeof SP.scrim === 'number' ? SP.scrim : (V ? 760 : H * 0.5), gr = g.createLinearGradient(0, sy - 420, 0, sy + 360);
-    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(0.62, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fillRect(0, sy - 420, W, 780);
-  }
+  scrim(g);
   if (!overlay) vignette(g, 0.45);
+}
+function scrim(g) {                                       // soft dark band behind the text
+  if (!SP.scrim) return;
+  const sy = typeof SP.scrim === 'number' ? SP.scrim : (V ? 760 : H * 0.5), gr = g.createLinearGradient(0, sy - 420, 0, sy + 360);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(0.62, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, sy - 420, W, 780);
+}
+// look 'matte': no background of its own; only darkening layers, composited over real footage later
+function matte(g, t) {
+  g.fillStyle = `rgba(0,0,0,${SP.dim ?? 0.12})`; g.fillRect(0, 0, W, H);  // light dim keeps the text readable
+  scrim(g); vignette(g, 0.4);
 }
 
 // ── audio-reactive spectrum: a ring around the art (cosmic) or bars along the bottom (other looks) ──
@@ -157,10 +168,18 @@ function visualizer(g, t) {
 }
 
 // ── text ──
+// greedy wrap at width mw; "\n" in the text forces a break
+function wrapAt(g, text, mw) {
+  const out = [];
+  for (const para of text.split('\n')) { let cur = ''; for (const w of para.split(' ')) { const nx = cur ? cur + ' ' + w : w; if (g.measureText(nx).width > mw && cur) { out.push(cur); cur = w; } else cur = nx; } out.push(cur); }
+  return out;
+}
+// balanced wrap: the narrowest width that keeps the same line count, so no single word sits alone on the last line
 function wrapLines(g, text, px, wt, fam, maxW) {
-  g.save(); g.font = font(px, wt, fam); const out = []; let cur = '';
-  for (const w of text.split(' ')) { const nx = cur ? cur + ' ' + w : w; if (g.measureText(nx).width > maxW && cur) { out.push(cur); cur = w; } else cur = nx; }
-  out.push(cur); g.restore(); return out;
+  g.save(); g.font = font(px, wt, fam);
+  const n = wrapAt(g, text, maxW).length; let lo = maxW * 0.4, hi = maxW;
+  if (n > 1) for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrapAt(g, text, mid).length > n) lo = mid; else hi = mid; }
+  const out = wrapAt(g, text, n > 1 ? hi : maxW); g.restore(); return out;
 }
 function drawWords(g, t, c, y0, px, wt, fam, light) {
   const lines = wrapLines(g, c.text, px, wt, fam, W - (V ? 160 : 360)), lh = px * 1.32, out = 1 - seg(t, c.t1, c.t1 + 0.4); let wi = 0;
