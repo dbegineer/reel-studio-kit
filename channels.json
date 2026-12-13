@@ -204,5 +204,5 @@
     "niche": "Motivational quotes (English) from photos Aragon clicked: real moments turned into life lessons",
     "quote_language": "English only"
   },
-  "_structure": "Every reel/video: engaging hook (0-3s) -> channel content -> CTA end card"
+  "_structure": "Every reel/video: engaging hook (opens the big loop, 0-3s) -> channel content as a chain of open/close loops (each line answers the last and opens the next) -> payoff closes the big loop -> CTA end card"
 }

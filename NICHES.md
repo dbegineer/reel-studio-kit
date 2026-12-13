@@ -12,6 +12,24 @@ Outlier = views ÷ the creator's own median. Patterns below come from ≥2 outli
 3. **CTA:** the channel's end card from `channels.json` (last 3-4 s).
 Applies to reels, shorts and full-length YouTube videos alike. A draft without a hook or a CTA is not finished.
 
+## Open and close loops (retention rule for every script, from Dec 2026)
+Reference: @seo.bros "retention tips" reel (Dec 2026, 56 s; comments like "I scrolled and came back to comment").
+- **Open a loop:** say or show something that makes viewers think "wait, what?". They stay to find out.
+- **Close it with an answer that opens the next loop.** Every line answers the last one and raises a new question. No line is only filler.
+- **One big loop** opens in the hook and closes only at the end (the payoff). **Mini loops** open and close every 3-5 s inside it.
+- **Show the loop visually:** a key word in the accent colour, a "?" or a small icon, or a reveal the camera hasn't reached yet (e.g. the fire only appears once the sun has gone).
+- **End:** close the big loop, then the CTA. Optional meta line: "if this kept you watching, follow".
+- **Script check before the approval stop:** label each beat `opens:` / `closes:`. A beat that opens nothing (except the last) gets rewritten. Facts used as loops must be true (verify song stories, AI news).
+
+| Channel | Big loop (hook) | Mini loops |
+|---|---|---|
+| learnAIwidAragorn | a surprising claim or question ("Your AI never reads words") | each step ends on "but then how…?"; tease the best step; question cards on screen |
+| SmoothSaint-Mystic | "wait for the drop" / a line about why he made the song | the song's story in 2-3 short lines that land on the drop or the key lyric |
+| SmoothSaint (Playlist) | an emotional or true-story hook about the song | point to the coming line ("wait for this line"), close on the best lyric (sticker) |
+| Strings of Life | a mystery about the photo ("Watch what happens when the sun goes down") | each quote line answers the last; the lesson is revealed only in the final beat |
+
+**Layout idea from the same reel (for talking-head videos):** a rounded card with the speaker at the top, a white panel below with big captions (key word in accent red) and simple black/red line icons that act out each line.
+
 ## What Aragon gives → what Claude makes
 | Channel | Aragon gives | Claude makes |
 |---|---|---|
