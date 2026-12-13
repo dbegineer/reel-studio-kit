@@ -19,7 +19,8 @@ spec = importlib.util.spec_from_file_location('ep', a.episode); ep = importlib.u
 
 # 1. voice: synthesise only lines whose text changed
 vdir = a.voices or os.path.join(a.out, 'voices'); os.makedirs(vdir, exist_ok=True)
-lines = [{'id': i, 'text': t, 'voice': getattr(ep, 'VOICE', 'am_michael'), 'speed': getattr(ep, 'SPEED', 1.07)} for i, t, *_ in ep.LINES]
+LS = dict({'c1': 1.0}, **getattr(ep, 'LINE_SPEED', {}))     # CTA line slower and clearer unless the episode says otherwise
+lines = [{'id': i, 'text': t, 'voice': getattr(ep, 'VOICE', 'am_michael'), 'speed': LS.get(i, getattr(ep, 'SPEED', 1.07))} for i, t, *_ in ep.LINES]
 prev = os.path.join(vdir, 'lines.json')
 old = {l['id']: (l['text'], l.get('speed'), l.get('voice')) for l in json.load(open(prev))} if os.path.exists(prev) else {}  # re-voice when text, speed or voice changes
 todo = [l for l in lines if old.get(l['id']) != (l['text'], l['speed'], l['voice']) or not os.path.exists(os.path.join(vdir, l['id'] + '.wav'))]
@@ -43,17 +44,21 @@ class Timeline:
         self.s, self.e, t = {}, {}, lead
         for i in ids:
             self.s[i] = t; self.e[i] = t + dur[i]; t = self.e[i] + gap.get(i, gap.get('*', 0.25))
+            nxt = ids[ids.index(i) + 1] if ids.index(i) + 1 < len(ids) else None
+            if nxt == 'c1':
+                t += 0.7                                             # room for the level-clear jingle before the CTA voice
         self.total = t + tail; self.ids = ids
 
     def start(self, i): return self.s[i]
     def end(self, i): return self.e[i]
     def dur(self, i): return self.e[i] - self.s[i]
-    def lt(self, i, t): return t - self.s[i]                  # local time inside line i
+    def vis(self, i): return self.s[i] - (0.75 if i == 'c1' else 0.0)   # the end card appears with the jingle, before the CTA voice
+    def lt(self, i, t): return t - self.vis(i)                # local time inside scene i
 
     def cur(self, t):                                         # line active at t (the last one started)
         c = self.ids[0]
         for i in self.ids:
-            if t >= self.s[i] - 0.05:
+            if t >= self.vis(i) - 0.05:
                 c = i
         return c
 
@@ -82,6 +87,8 @@ ff.stdin.close(); ff.wait()
 # 4. audio + mux
 voice = [(T.start(i), os.path.join(vdir, i + '.wav')) for i in ids]
 fx = ep.SFX(T) if hasattr(ep, 'SFX') else []
+if 'c1' in T.s:                                              # jingle always plays in the pause before the CTA voice
+    fx = [(T.start('c1') - 0.75, n) if n == 'clear' else (at, n) for at, n in fx]
 wav = os.path.join(a.out, 'mix.wav')
 pxaudio.mix(T.total, voice, fx, wav, mood=getattr(ep, 'MOOD', 'bright'))
 final = os.path.join(a.out, getattr(ep, 'NAME', 'episode') + '.mp4')

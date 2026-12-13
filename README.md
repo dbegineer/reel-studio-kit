@@ -35,3 +35,7 @@ examples/transformer-explained/   the full 1:49 transformer reel (film.js, lines
 Known environment notes (cloud sessions): `rm` can be blocked; the library's ffmpeg-7 loudnorm step is skipped (mix.py
 normalises itself); speech-to-text checks can't download their model, so listen-check VO once; Instagram/YouTube pages
 can't be fetched, so niche research goes through vidIQ.
+
+
+## learnAIwidAragorn game videos
+Retro pixel-game explainers with an original AI-bot hero. Engine: `kit/pixel/` (see its README), episodes in `episodes/`, scripts in `episodes/SCRIPTS.md`, captions in `episodes/CAPTIONS.md`.

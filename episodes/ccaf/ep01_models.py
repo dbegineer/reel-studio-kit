@@ -16,7 +16,7 @@ LINES = [
     ('b6', 'So which one checks a hundred thousand test results every night? Haiku. High volume, simple task.',
      'So which one checks 100,000 test results every night? Haiku. High volume, simple task.'),
     ('b7', 'Pro tip: before switching models, try tuning the effort setting.'),
-    ('c1', 'Follow us. Next level: your first A.P.I. call.', 'Follow us. Next level: your first API call.'),
+    ('c1', 'Learning, gamified. Come learn with us.'),
 ]
 GAP = {'*': 0.3, 'h0': 0.4}
 
@@ -139,7 +139,7 @@ def draw(f, t, T):
     else:
         cta(f, lt, 'MODEL CHOICE', 'FIRST API CALL')
     if cur not in ('h0', 'c1'):                         # voiceover subtitles in a game text box (top, IG-safe)
-        f.say(T.text[cur], lt, L, y=200, size=28, max_chars=32)
+        f.say(T.text[cur], lt, L)
     for i in T.ids[1:]:                                 # pixel wipe at each scene change
         transition(f, t, T.start(i))
 

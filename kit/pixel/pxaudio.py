@@ -70,7 +70,7 @@ def sfx(name):
         return np.concatenate([square(note_hz(n), 0.06, 0.25, 0.18) for n in (72, 76, 79, 84, 88)])
     if name == 'clear':                                 # level-clear jingle
         seq = [(72, .12), (76, .12), (79, .12), (84, .36), (79, .12), (84, .5)]
-        return np.concatenate([square(note_hz(n), d, 0.5, 0.2) for n, d in seq])
+        return np.concatenate([square(note_hz(n), d, 0.5, 0.06) for n, d in seq])   # quiet: it plays under the CTA voice
     if name == 'wrong':                                 # low buzz
         return square(note_hz(45), 0.35, 0.5, 0.2)
     if name == 'whoosh':                                # transition swish
@@ -101,6 +101,7 @@ def mix(total, voice_events, sfx_events, out_wav, mood='bright', music_db=-21):
     fx = np.zeros_like(vo)
     for at, name in sfx_events:
         put(fx, sfx(name), at)
+    fx *= 1 - 0.6 * np.clip(env * 3, 0, 1)            # effects dip under speech too, so the voice always wins
     out = vo * 1.0 + mu + fx * 0.8
     out = out[:int(SR * total)]
     out /= max(1.0, np.abs(out).max() / 0.95)           # avoid clipping

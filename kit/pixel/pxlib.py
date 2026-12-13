@@ -119,7 +119,7 @@ class Frame:
         self.shake = (0, 0)
 
     # --- pixel layer ---
-    def world(self, scroll=0.0, seed=1, ground=True, hills=True, clouds=True):
+    def world(self, scroll=0.0, seed=1, ground=True, hills=True, clouds=False):  # clouds off by default: they cross the content area
         """Paper + parallax clouds/hills + brick ground. scroll is in grid pixels (positive = walking right)."""
         paper, cl, hi, gr = layers(seed, ground)
         self.g.alpha_composite(paper)
@@ -208,7 +208,7 @@ class Frame:
             d.rectangle([x0 + 16, y0 + 16, x1 - 16, y1 - 16], outline=C['orange'], width=4)
         self.calls.append(fn)
 
-    def say(self, s, lt, dur, y=1180, size=30, accent=(), max_chars=30, lines_per_page=3, name=None):
+    def say(self, s, lt, dur, y=200, size=32, accent=(), max_chars=28, lines_per_page=3, name=None):  # bigger text: readable on a phone
         """Dialog box that types the voiceover line in sync with the speech (pages for long lines)."""
         words, rows, cur = s.split(), [], ''
         for w_ in words:                               # wrap to max_chars per row
@@ -242,8 +242,11 @@ class Frame:
 
     def bar(self, x0, y0, x1, y1, frac, color='violet'):  # progress / stat bar
         def fn(d):
+            if x1 - x0 < 14:                           # too short to draw yet (bar still growing)
+                return
             d.rectangle([x0, y0, x1, y1], fill=C['white'], outline=C['ink'], width=5)
-            d.rectangle([x0 + 6, y0 + 6, x0 + 6 + (x1 - x0 - 12) * clamp(frac), y1 - 6], fill=C[color])
+            if frac > 0:
+                d.rectangle([x0 + 6, y0 + 6, x0 + 6 + (x1 - x0 - 12) * clamp(frac), y1 - 6], fill=C[color])
         self.calls.append(fn)
 
     def image(self):
@@ -269,10 +272,100 @@ def cta(f, lt, skill, nxt, handle='@learnwitharagorn'):
         f.text('+1 SKILL: ' + skill, 540, 430, 32, 'violet')
     if lt > 0.9:
         f.panel(60, 540, 1020, 780)
-        f.text('COME LEARN AI', 540, 590, 48, accent=('AI',))
-        f.text('WITH US', 540, 670, 48)
+        f.text('LEARNING,', 540, 590, 48)
+        f.text('GAMIFIED', 540, 670, 56, 'orange')
     if lt > 1.3:
-        f.text('FOLLOW', 540, 860, 40)
+        f.text('COME LEARN WITH US', 540, 850, 36)
         f.text(handle, 540, 930, 40, 'violet')
     if lt > 1.8 and int(lt * 2.5) % 2 == 0:
         f.text('NEXT LEVEL: ' + nxt + ' >', 540, 1110, 28, 'orange')
+
+
+# ---------- shared scene pieces ----------
+def hud(f, n, name, total=5, y=440):
+    """Level banner under the top text box: LEVEL n/total + concept name + progress cells."""
+    f.text(f'LEVEL {n}', 60, y, 28, 'orange', center=False)
+    f.text(name, 60, y + 44, 22, 'violet', center=False)
+    for k in range(total):
+        x = 1020 - (total - k) * 60
+        f.rect(x, y + 8, x + 44, y + 52, 'violet' if k < n else 'white', 'ink', 5)
+
+
+def chip_word(f, s, cx, cy, fill='white', color='ink', size=26, pad=18, glow=False):
+    """A word in a rounded pixel tile (full resolution), centred at (cx, cy)."""
+    def fn(d):
+        w = d.textlength(s, font=font(size))
+        x0, y0, x1, y1 = cx - w / 2 - pad, cy - size / 2 - pad, cx + w / 2 + pad, cy + size / 2 + pad
+        if glow:
+            d.rectangle([x0 - 10, y0 - 10, x1 + 10, y1 + 10], fill=C['gold'])
+        d.rectangle([x0 + 6, y0 + 6, x1 + 6, y1 + 6], fill=C['ink'])
+        d.rectangle([x0, y0, x1, y1], fill=C[fill], outline=C['ink'], width=5)
+        d.text((cx - w / 2, cy - size / 2), s, font=font(size), fill=C[color])
+    f.calls.append(fn)
+
+
+def line(f, x0, y0, x1, y1, color='orange', width=8, dash=0):
+    """Straight (optionally dashed) line at full resolution."""
+    def fn(d):
+        if not dash:
+            d.line([(x0, y0), (x1, y1)], fill=C[color], width=width); return
+        L = max(1, math.hypot(x1 - x0, y1 - y0)); n = int(L // dash)
+        for i in range(0, n, 2):
+            a, b = i / n, min(1, (i + 1) / n)
+            d.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)], fill=C[color], width=width)
+    f.calls.append(fn)
+
+
+def vbar(f, cx, base, h, w=90, color='violet', label=None, value=None, size=22):
+    """Vertical bar growing up from `base` (full res), with a label under it and a value on top."""
+    def fn(d):
+        d.rectangle([cx - w / 2, base - h, cx + w / 2, base], fill=C[color], outline=C['ink'], width=5)
+    f.calls.append(fn)
+    if label:
+        f.text(label, cx, base + 16, size)
+    if value is not None:
+        f.text(value, cx, base - h - 40, size, 'ink')
+
+
+def title_card(f, rows, y=330, step_y=110):
+    """Big shadowed hook title. rows = [(text, size, accent_words)]."""
+    for i, (row, size, acc) in enumerate(rows):
+        f.text(row, 540, y + i * step_y, size, shadow=True, accent=acc)
+
+
+def transitions(f, t, T, skip=()):
+    """Pixel wipe at every line change (except ids in skip)."""
+    for i in T.ids[1:]:
+        if i in skip:
+            continue
+        at = T.start(i)
+        if at - 0.25 < t < at:
+            f.wipe((t - (at - 0.25)) / 0.25)
+        elif at <= t < at + 0.3:
+            f.wipe(1 - (t - at) / 0.3)
+
+
+def road(f, t, speed=60, x0=12, x1=78):
+    """Top-down race road on the paper with scrolling lane dashes."""
+    f.paper()
+    f.p.rectangle([x0, 0, x1, 160], fill=C['grey']); f.p.line([(x0, 0), (x0, 160)], fill=C['ink']); f.p.line([(x1, 0), (x1, 160)], fill=C['ink'])
+    off = int(t * speed) % 12
+    mid = (x0 + x1) // 2
+    for y in range(-12, 160, 12):
+        f.p.line([(mid, y + off), (mid, y + off + 5)], fill=C['white'])
+
+
+def kart(f, x, y, col, t, label=None, lab_y=None, k=2, moving=True):
+    """Top-down kart drawn k x bigger. (x, y) = top-left on the grid."""
+    y = y + (1 if moving and int(step(t) * 10) % 2 else 0)
+    p = f.p
+    R = lambda x0, y0, x1, y1, **kw: p.rectangle([x + x0 * k, y + y0 * k, x + x1 * k + k - 1, y + y1 * k + k - 1], **kw)
+    for wx, wy in ((-1, 1), (9, 1), (-1, 9), (9, 9)):
+        R(wx, wy, wx + 1, wy + 2, fill=C['ink'])
+    R(0, 0, 9, 12, fill=C[col]); p.rectangle([x, y, x + 10 * k - 1, y + 13 * k - 1], outline=C['ink'])
+    R(3, 3, 6, 5, fill=C['screen']); R(4, 3, 4, 3, fill=C['eye'])
+    R(2, 9, 7, 9, fill=C['ink'])
+    if moving and int(step(t) * 8) % 2 == 0:
+        R(4, 14, 5, 15, fill=C['dim'])
+    if label:
+        chip_word(f, label, (x + 5 * k) * 12, (lab_y if lab_y is not None else (y - 4) * 12), size=24, pad=12)

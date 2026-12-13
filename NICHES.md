@@ -44,6 +44,7 @@ Reference: @seo.bros "retention tips" reel (Dec 2026, 56 s; comments like "I scr
 ## learnAIwidAragorn: AI concepts, explained (English, VO)
 
 **Quick brief (read first)**
+- **Look (Dec 2026, default for every video):** retro pixel game, original art: white dot-paper world, violet + orange, the AI-bot hero, chiptune. Engine and genre-per-topic table: `kit/pixel/README.md`. Episodes: `episodes/`. CTA always "Learning, gamified. Come learn with us."
 - **Motto:** viewers must understand *what is actually happening*, with no doubts left. Teach simply but accurately; one concrete example (the transformer reel used "We sat by the river bank").
 - **Pillars:** (1) AI lessons, what Aragon is learning (concept explainers); (2) **Claude**: features, skills, how-tos; (3) recent AI / tech-world updates (what launched, why it matters); (4) **CCA-F key concepts series** (Instagram only): each concept simple but accurate, a practical example + code, self-sufficient so viewers can understand and implement after a couple of watches.
 - **Minimal input → default output:** a topic or concept name → a 35-45 s dark-keynote explainer with English VO, hook + roadmap + bridges, subtitles, progress bar, CTA. ~37 s is a good explainer length.

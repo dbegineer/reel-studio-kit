@@ -3,7 +3,7 @@
     "name": "Learn AI wid Aragorn",
     "handle_ig": "learnwitharagorn",
     "youtube": "",
-    "template": "explainer",
+    "template": "pixel",
     "voiceover": true,
     "voice": "am_michael",
     "theme": "dark",
@@ -14,7 +14,7 @@
     "logo": "channels/learnaiwidaragorn/logo.png",
     "length": "35-45s explainers (~37s is good); news 30-45s; longer only for deep concepts on request",
     "cta": {
-      "title": "Come learn AI",
+      "title": "LEARNING, GAMIFIED",
       "lines": [
         "& the cool stuff happening",
         "across the AI space"
@@ -25,7 +25,7 @@
         "aspects for you 😊"
       ],
       "button": "Follow @learnwitharagorn",
-      "vo": "Come learn A.I. with us. Follow us for more."
+      "vo": "Learning, gamified. Come learn with us."
     },
     "caption": {
       "language": "English (light Hinglish ok)",
@@ -50,7 +50,8 @@
     "niche": "AI lessons Aragon is learning, Claude features and how-tos, and recent AI/tech updates",
     "series": [
       "CCA-F key concepts (Instagram only): simple + accurate, practical example + code, self-sufficient"
-    ]
+    ],
+    "style": "Retro pixel game (original art): white dot-paper world, violet + orange, AI-bot hero, chiptune. Engine: kit/pixel. Game genre picked per topic (kit/pixel/README.md)."
   },
   "smoothsaint-mystic": {
     "name": "SmoothSaint Mystic",
