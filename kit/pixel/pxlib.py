@@ -261,12 +261,17 @@ class Frame:
         return im
 
 
-def cta(f, lt, skill, nxt, handle='@learnwitharagorn'):
-    """Level-clear end card for learnAIwidAragorn."""
-    f.world(seed=9, clouds=False)                      # no clouds behind the end-card text
-    f.terminal(24, 112)
-    f.bot(56, 112, lt, 'happy')
+def cta(f, lt, skill, nxt, handle='@learnwitharagorn', bg=None):
+    """Level-clear end card for learnAIwidAragorn. bg(f, lt) draws the episode's own world instead of the brick one."""
+    if bg:
+        bg(f, lt)
+    else:
+        f.world(seed=9, clouds=False)                  # no clouds behind the end-card text
+        f.terminal(24, 112)
+        f.bot(56, 112, lt, 'happy')
     a = back(lt / 0.5)
+    if bg:                                                # busy worlds: a panel behind the title too
+        f.panel(40, 260, 1040, 490)
     f.text('LEVEL CLEAR!', 540, 300 - int(60 * (1 - a)), 76, 'orange', shadow=True)
     if lt > 0.5:
         f.text('+1 SKILL: ' + skill, 540, 430, 32, 'violet')
@@ -275,6 +280,8 @@ def cta(f, lt, skill, nxt, handle='@learnwitharagorn'):
         f.text('LEARNING,', 540, 590, 48)
         f.text('GAMIFIED', 540, 670, 56, 'orange')
     if lt > 1.3:
+        if bg:                                            # busy worlds get a light panel behind the handle
+            f.panel(60, 820, 1020, 1010)
         f.text('COME LEARN WITH US', 540, 850, 36)
         f.text(handle, 540, 930, 40, 'violet')
     if lt > 1.8 and int(lt * 2.5) % 2 == 0:

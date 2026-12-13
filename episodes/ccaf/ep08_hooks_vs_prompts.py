@@ -1,8 +1,9 @@
-"""EP8 · Deterministic vs probabilistic · RUN-AND-GUN (side-scrolling shooter genre).
+"""EP8 · Deterministic vs probabilistic · RUN-AND-GUN in the jungle (side-scrolling shooter genre, original art).
 Facts: Claude Code "Best practices" (prompts, CLAUDE.md, skills are non-deterministic; hooks, deny rules, managed settings are applied every time);
 "Automate actions with hooks" (deterministic control)."""
 import math                                                     # bullet and burst motion
 from pxlib import Frame, cta, clamp, back, ease, step, C, chip_word, line, title_card, transitions, BUG
+import pxworlds as W                                            # jungle world + explosions
 
 NAME = 'ep08_prompts_vs_hooks'
 SPEED = 1.12
@@ -29,9 +30,7 @@ def bugs(f, t, lt, stop_at=None, leak=None, shot=None):
             p = clamp((lt - shot[k]) / 0.4)                      # pixel burst where it was hit
             if p < 1:
                 bx = 92 + k * 16 - (shot[k] - 0.3 * k) * 14
-                for i in range(6):
-                    a = i / 6 * 6.28
-                    f.p.rectangle([bx + 5 + math.cos(a) * 8 * p, 122 + math.sin(a) * 6 * p, bx + 6 + math.cos(a) * 8 * p, 123 + math.sin(a) * 6 * p], fill=C['gold'])
+                W.explosion(f, bx + 5, 122, p)                     # jungle-style blast
             continue
         if stop_at is not None and k != leak and x < stop_at:
             x = stop_at + abs(math.sin(t * 4 + k)) * 3           # bounces off the sign
@@ -45,13 +44,13 @@ def sign(f, x, text_='PLEASE DON\'T'):
     f.p.line([(x + 6, 112), (x + 6, 128)], fill=C['ink'])
     f.box(x, 104, x + 14, 112, 'orange_l')
     chip_word(f, 'CLAUDE.md', int((x + 7) * 12), 1150, fill='white', size=20, pad=10)
-    f.text(text_, int((x + 7) * 12), 1210, 18, 'ink')
+    chip_word(f, text_, int((x + 7) * 12), 1215, fill='white', size=18, pad=8)
 
 
 def draw(f, t, T):
     cur = T.cur(t); lt = T.lt(cur, t); L = T.dur(cur)
     run = cur in ('h0', 'b1')
-    f.world(scroll=t * 16 if run else T.start(cur) * 16, seed=80)
+    W.jungle(f, scroll=t * 16 if run else T.start(cur) * 16, t=t)
     if cur == 'h0':
         title_card(f, [('WRITING', 56, ()), ('"NEVER"', 88, ('"NEVER"',)), ('GUARANTEES', 56, ()), ('NOTHING', 72, ('NOTHING',))], y=330)
         f.bot(10, 112, t, 'walk')
@@ -108,7 +107,7 @@ def draw(f, t, T):
         bx = 29 + (lt * 60) % 60
         f.p.rectangle([bx, 122, bx + 4, 123], fill=C['orange'])
     else:
-        cta(f, lt, 'HOOKS', 'PRE VS POST')
+        cta(f, lt, 'HOOKS', 'PRE VS POST', bg=lambda f, lt: (W.jungle(f, scroll=lt * 10, t=lt), f.bot(40, 112, lt, 'happy')))
     if cur not in ('h0', 'c1'):
         f.say(T.text[cur], lt, L)
     transitions(f, t, T)
