@@ -26,30 +26,19 @@ text, speed or voice changed are re-voiced.
 - Hooks: big shadowed title on frame 1. Mark illustrative numbers "(EXAMPLE)". Facts from live docs; news needs sources in the episode docstring.
 - Original art only: genres are free, other games' characters, logos and exact looks are not.
 
-## Worlds (kit/pixel/pxworlds.py)
-Each genre gets its own world so videos don't all look like one game (original art, genre-inspired only):
-| World | Function | Look |
-|---|---|---|
-| Brick platformer | `Frame.world()` | white dot paper, orange bricks, violet hills |
-| Jungle run-and-gun | `pxworlds.jungle(f, scroll, t)` + `explosion()` | warm sky, mountains, canopy, palms, waterfalls, rock ledges, plank bridges |
-| Top-down open city | `pxworlds.City.view / car / minimap`, `marker()` | asphalt roads with lane dashes, rooftops, parks, river + bridges, following camera, round minimap |
-| Blocky building world | `pxworlds.baseplate / cube / blocky_bot` | sky blue, studded isometric baseplate, block towers, red kill bricks, blocky bot |
-| Fighting stage | `pxworlds.arena / fighter / spark` | dusk skyline, bobbing crowd, wooden stage, 3x fighters |
-`cta(..., bg=fn)` draws the end card on the episode's own world (with panels behind the text).
-
 ## Game genre per topic (add new ones over time)
 | Topic type | Genre | Example episode |
 |---|---|---|
 | Step-by-step process | Platformer | t1_transformer, ep02_first_call |
-| X vs Y | VS fight on the fighting stage | ep09_pre_vs_post |
+| X vs Y | VS fight (versus fighter genre) | ep09_pre_vs_post |
 | Pick one of several | Character select | ep01_models |
 | Quiz / myth vs fact | Quiz show | ep05_stop_reasons |
 | Limits, memory, stacking cost | Falling blocks | ep04_tokens |
-| Checkpoints / carry state | Obstacle course, blocky building world | ep03_messages |
+| Checkpoints / carry state | Obstacle course (blocky-world genre) | ep03_messages |
 | Speed, news, races | Racing | ep06_streaming, n1_gpt63_astra |
 | Roles, equipping | RPG class select | ep07_system_prompts |
-| Defending against bad actions | Run-and-gun in the jungle | ep08_hooks_vs_prompts |
-| Missions, architecture, use cases | Top-down open city | ep10_smarter_not_bigger |
+| Defending against bad actions | Run-and-gun (side-scrolling shooter genre) | ep08_hooks_vs_prompts |
+| Missions, architecture, use cases | Open-world city (missions genre) | ep10_smarter_not_bigger |
 | Secret signals, security, AI-to-AI | Space shooter setting | n2_neuralese |
 | Building agents, skills | Crafting | (style frame only) |
 | Safety layers | Tower defense | (style frame only) |
