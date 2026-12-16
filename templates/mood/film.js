@@ -139,7 +139,8 @@ function image(g, t, overlay = false) {
 function scrim(g) {                                       // soft dark band behind the text
   if (!SP.scrim) return;
   const sy = typeof SP.scrim === 'number' ? SP.scrim : (V ? 760 : H * 0.5), gr = g.createLinearGradient(0, sy - 420, 0, sy + 360);
-  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,0.5)'); gr.addColorStop(0.62, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  const c0 = SP.text_dark ? '255,255,255' : '0,0,0', k = SP.text_dark ? 0.55 : 0.5;   // light band for dark text on bright photos
+  gr.addColorStop(0, `rgba(${c0},0)`); gr.addColorStop(0.45, `rgba(${c0},${k})`); gr.addColorStop(0.62, `rgba(${c0},${k})`); gr.addColorStop(1, `rgba(${c0},0)`);
   g.fillStyle = gr; g.fillRect(0, sy - 420, W, 780);
 }
 // look 'matte': no background of its own; only darkening layers, composited over real footage later
@@ -203,13 +204,13 @@ function drawWords(g, t, c, y0, px, wt, fam, light) {
   });
 }
 const famFor = (c, def = 'serif') => c.font || (/[ऀ-ॿ]/.test(c.text) ? 'deva' : def);
-const wtFor = f => f === 'serif' ? 600 : f === 'devaSerif' ? 400 : 700;
+const wtFor = (f, c) => (c && c.wt) || ({ serif: 600, devaSerif: 400, bold: 400, sketch: 700 }[f] ?? 700);   // c.wt overrides
 // spec.texts: [{t0, t1, text, size?, y?, font?, accent?, words?, stagger?}]
 function cards(g, t) {
-  const light = SP.look === 'light';
+  const light = SP.look === 'light' || !!SP.text_dark;   // spec.text_dark: ink text for bright, airy photos
   for (const c of SP.texts || []) {
     if (t < c.t0 - 0.05 || t > c.t1 + 0.4) continue;
-    const f = famFor(c); drawWords(g, t, c, c.y ?? L.textY[SP.look === 'cosmic' ? 'cosmic' : 'other'], (c.size || 64) * L.ts, wtFor(f), f, light);
+    const f = famFor(c); drawWords(g, t, c, c.y ?? L.textY[SP.look === 'cosmic' ? 'cosmic' : 'other'], (c.size || 64) * L.ts, wtFor(f, c), f, light);
   }
 }
 // spec.title_card: {title, subtitle?, t0?, t1?}: song title at the start of a full video

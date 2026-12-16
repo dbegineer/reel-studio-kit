@@ -129,8 +129,10 @@ Reference: @seo.bros "retention tips" reel (Dec 2026, 56 s; comments like "I scr
 - **Minimal input → default output:** a photo (+ theme or quote, optional) → a 12-18 s reel: **hook card** (frame 1, Inter bold, e.g. "Read this if you feel behind in life") → quote in 1-2 serif beats (Cormorant, one key word in the light accent `accent2`) → optional closing line → CTA. Use the photo's own metaphor (the city skyline with a crane → "You're not behind. You're under construction.").
 - **Photo settings that worked:** `look: image`, `image_focus` to keep the key subject (the crane) in frame, `dim ≈ 0.14` (keep sunsets glowing), `scrim` behind the text, `accent_color: accent2`, `zoom 0.05`.
 - **Phone videos work too:** set `look: matte` in the mood spec, render it once with `matte_bg: #000` and once with `#fff`, then `sh kit/kit/footage.sh black.mp4 white.mp4 footage.mp4 out.mp4` puts the text and CTA over the real footage. Stabilise the clip first (ffmpeg vidstab) and pad the end for the CTA. Covers: `cover.py --blur 0 --dim 0.72 --accent2` keeps the moment sharp. Example: the floating-fire reel (Dec 2026), two hooks on the same clip.
+- **Font follows the feeling (Aragon, Dec 2026: "don't use the same font every time"):** pick the text card `font` from the photo's mood and the quote's tone, and don't repeat the last reel's font. `soft` Quicksand: gentle, airy hooks · `hand` Caveat: personal, a note to self, calm skies · `elegant` Playfair: reflective, timeless · `serif` Cormorant: quiet, poetic · `bold` Bebas: grit, discipline, a punch · `script` Dancing Script: love, warmth, gratitude · `sketch` Amatic: playful, light, childlike · `ui` Inter: plain and direct. One font for the hook, one for the quote, at most. The cover uses the quote's font too: `cover.py --font caveat-latin-700-normal.woff2`.
+- **Bright, pale photos (a white sky):** don't darken them; set `text_dark: true` in the spec (dark ink text on a soft light band, `dim 0`, `accent_color: accent`) and `cover.py --ink --dim 1.0`. Dark or golden photos keep white text with `scrim`.
 - **Related brand:** Cloudology (sky photography + motivational quotes): his sky photos suit this channel.
-- **Proven example:** "under construction" reel (Dec 2026): hook 0-3 s, two quote beats, "So, keep working on yourself!!", CTA; 18 s.
+- **Proven examples:** "under construction" reel (Dec 2026): hook 0-3 s, two quote beats, "So, keep working on yourself!!", CTA; 18 s. "Look up" sky reel (Dec 2026): wires removed from the photo, `soft` hook + `hand` quote in dark ink on the pale sky, 18 s.
 
 **Audience:** India + global, 18–35, wants motivation, discipline, self-belief and life lessons; shares quotes as a status.
 **Language:** Aragon presents quotes in **English only**: on screen, cover and caption.
@@ -143,6 +145,6 @@ Reference: @seo.bros "retention tips" reel (Dec 2026, 56 s; comments like "I scr
 
 **Hook formulas:** the quote *is* the hook; setup → turn ("They laughed at the start. They'll clap at the end."); short declaratives; relatable struggle → promise.
 **Buildup:** for 6–20 s, none: hold the full quote. For 20–45 s: line 1 → beat → line 2 (the turn) → brand card.
-**Visual language:** the brand's magenta-violet glow on near-black, or monochrome cinematic stills with one accent word; slow push-in, subtle grain, words that land on the beat. Serif (Cormorant) for reflective quotes, Inter bold for punchy ones.
+**Visual language:** the brand's magenta-violet glow on near-black, or monochrome cinematic stills with one accent word; slow push-in, subtle grain, words that land on the beat. Fonts change with the mood (see the quick brief's font list).
 **Text:** write original quotes (or Aragon's own), never copy other creators' lines; one accent-coloured key word.
 **CTA:** "Connect with life. Connect with us." + "vibrations of peace & purpose" + "Send this to someone who needs it 🤍" (shares drive this niche).

@@ -13,3 +13,16 @@
 @font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-600-normal.woff2);font-weight:600;font-display:block}
 @font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic;font-display:block}
 @font-face{font-family:Cormorant;src:url(cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic;font-display:block}
+/* Mood fonts for quote reels (all SIL Open Font License, from Fontsource): pick by the photo's emotion, rotate between reels */
+@font-face{font-family:Caveat;src:url(caveat-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700;font-display:block}
+@font-face{font-family:Quicksand;src:url(quicksand-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:Quicksand;src:url(quicksand-latin-700-normal.woff2);font-weight:700;font-display:block}
+@font-face{font-family:Playfair;src:url(playfair-display-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:Playfair;src:url(playfair-display-latin-700-normal.woff2);font-weight:700;font-display:block}
+@font-face{font-family:Playfair;src:url(playfair-display-latin-500-italic.woff2);font-weight:500;font-style:italic;font-display:block}
+@font-face{font-family:Bebas;src:url(bebas-neue-latin-400-normal.woff2);font-weight:400;font-display:block}
+@font-face{font-family:DancingScript;src:url(dancing-script-latin-500-normal.woff2);font-weight:500;font-display:block}
+@font-face{font-family:DancingScript;src:url(dancing-script-latin-700-normal.woff2);font-weight:700;font-display:block}
+@font-face{font-family:Amatic;src:url(amatic-sc-latin-400-normal.woff2);font-weight:400;font-display:block}
+@font-face{font-family:Amatic;src:url(amatic-sc-latin-700-normal.woff2);font-weight:700;font-display:block}

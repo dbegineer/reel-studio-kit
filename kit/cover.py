@@ -13,6 +13,8 @@ ap.add_argument('--kit', default='.'); ap.add_argument('--accent-word', default=
 ap.add_argument('--blur', type=float, default=None)    # real photos/footage: 0-3 keeps the moment visible
 ap.add_argument('--dim', type=float, default=None)     # brightness factor 0-1 (default 0.40 vertical)
 ap.add_argument('--accent2', action='store_true')      # use the channel's light accent (matches accent_color: accent2)
+ap.add_argument('--font', default='Inter-Bold.otf')    # any file in kit/fonts (woff2 works), e.g. caveat-latin-700-normal.woff2
+ap.add_argument('--ink', action='store_true')          # dark text on a soft light band: bright, airy photos (matches spec.text_dark)
 a = ap.parse_args()
 CH = json.load(open(f'{a.kit}/channels.json'))[a.channel]
 W, H = map(int, a.size.split('x')); VERT = H > W
@@ -27,7 +29,7 @@ ac = CH.get('accent2') if a.accent2 and CH.get('accent2') else CH['accent']   # 
 acc = tuple(int(ac[i:i + 2], 16) for i in (1, 3, 5))
 lines = a.title.split('|')
 isd = lambda ch: '\u0900' <= ch <= '\u097F'
-def fonts(size): return load('NotoSansDevanagari-Bold.ttf', size), load('Inter-Bold.otf', size)
+def fonts(size): return load('NotoSansDevanagari-Bold.ttf', size), load(a.font, size)
 def runs(word):  # split into (text, is_devanagari) runs so punctuation uses Inter
     out = []
     for ch in word:
@@ -40,11 +42,17 @@ size = 120 if VERT else 118; fd, fl = fonts(size)
 while any(width(l, fd, fl) > W - (140 if VERT else 200) for l in lines) and size > 50:
     size -= 6; fd, fl = fonts(size)
 lh = int(size * 1.25); y = (960 if VERT else H // 2 + 50) - lh * len(lines) // 2
+ink = (26, 20, 32) if a.ink else (255, 255, 255)                     # text colour
+if a.ink:                                                            # soft white band behind the title, faded at the edges
+    band = Image.new('L', (1, H), 0); cy, hh = y + lh * len(lines) // 2, lh * len(lines) // 2 + 160
+    for yy in range(max(0, cy - hh), min(H, cy + hh)): band.putpixel((0, yy), int(150 * max(0, 1 - abs(yy - cy) / hh) ** 0.6))
+    im = Image.composite(Image.new('RGBA', (W, H), (255, 255, 255, 255)), im, band.resize((W, H)))
+    d = ImageDraw.Draw(im)
 glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
 for l in lines:
     x = (W - width(l, fd, fl)) / 2
     for word in l.split(' '):
-        col = acc if a.accent_word and a.accent_word.lower() in word.lower() else (255, 255, 255)
+        col = acc if a.accent_word and a.accent_word.lower() in word.lower() else ink
         for r, k in runs(word):
             f = fd if k else fl
             if col == acc: gd.text((x, y), r, font=f, fill=acc + (255,))
