@@ -44,7 +44,7 @@ export function renderFilm(g, t) {
     if (M) { g.fillStyle = '#040408'; g.fillRect(0, 0, W, H); }  // keep the footage hidden while the end card opens
     B.cta(g, t, ctaAt, { dark: SP.look !== 'light' }); return;
   }
-  ({ cosmic, sunset, calm, image, matte, light: calm })[SP.look || 'calm'](g, t);
+  ({ cosmic, sunset, calm, image, matte, rainwindow, light: calm })[SP.look || 'calm'](g, t);
   if (SP.visualizer) visualizer(g, t);
   titleCard(g, t); cards(g, t); lyrics(g, t);
   if (!M) grain(g, t);                                     // footage has its own grain
@@ -122,6 +122,92 @@ function calm(g, t) {
   g.globalAlpha = 1;
   if (IMG) image(g, t, true);
   if (!light) vignette(g, 0.5);
+}
+// ── look 'rainwindow': a rainy night seen through a gothic arched window, candle on the sill ──
+// spec.warm_at: second where the sky turns warm gold (put it on the chorus) · spec.flashes: [seconds] lightning on the build
+const ARCH = { l: 100, r: 980, spring: 860, sill: 1560, R: 704 };      // pointed-arch opening (vertical layout)
+let RW = null;                                                           // cached static layers: city + stone wall
+function archPath(g, a = ARCH) {                                         // the window opening as a path
+  const cl = a.l + a.R, cr = a.r - a.R, apx = (a.l + a.r) / 2, apy = a.spring - Math.sqrt(a.R ** 2 - (cl - apx) ** 2);
+  g.moveTo(a.l, a.sill); g.lineTo(a.l, a.spring);
+  g.arc(cl, a.spring, a.R, Math.PI, Math.atan2(apy - a.spring, apx - cl) + TAU);          // left side up to the apex
+  g.arc(cr, a.spring, a.R, Math.atan2(apy - a.spring, apx - cr) + TAU, TAU);             // right side down
+  g.lineTo(a.r, a.sill); g.closePath();
+}
+function rwLayers() {
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const city = mk(), x = city.getContext('2d');                          // distant gothic town, softly blurred
+  x.filter = 'blur(3px)'; x.fillStyle = '#07060C';
+  for (let i = 0, cx = 60; cx < 1040; i++) {                             // towers and spires along the bottom of the glass
+    const w = 50 + hash(i * 3.1) * 90, h = 120 + hash(i * 5.7) * 260, top = 1560 - h;
+    x.fillRect(cx, top, w, h);
+    if (hash(i * 9.2) > 0.45) { x.beginPath(); x.moveTo(cx - 4, top); x.lineTo(cx + w / 2, top - 70 - hash(i) * 120); x.lineTo(cx + w + 4, top); x.fill(); }  // spire
+    cx += w * (0.7 + hash(i * 1.3) * 0.5);
+  }
+  x.filter = 'none';
+  for (let i = 0; i < 46; i++) {                                         // a few warm lit windows in the town
+    const wx = 100 + hash(i * 4.4) * 880, wy = 1330 + hash(i * 7.7) * 220;
+    x.fillStyle = `rgba(255,${170 + hash(i) * 50 | 0},90,${0.35 + hash(i * 2.2) * 0.4})`; x.fillRect(wx, wy, 6, 9);
+  }
+  const wall = mk(), y = wall.getContext('2d');                          // dark stone wall with the opening cut out
+  const sg = y.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, '#0C0908'); sg.addColorStop(0.7, '#1A1210'); sg.addColorStop(1, '#0A0706'); y.fillStyle = sg;
+  y.beginPath(); y.rect(0, 0, W, H); archPath(y); y.fill('evenodd');
+  y.save(); y.beginPath(); y.rect(0, 0, W, H); archPath(y); y.clip('evenodd');   // ashlar courses, only on the stone
+  y.strokeStyle = 'rgba(255,220,180,0.035)'; y.lineWidth = 2;
+  for (let r = 0, yy = 40; yy < H; r++, yy += 96) { y.beginPath(); y.moveTo(0, yy); y.lineTo(W, yy); y.stroke();
+    for (let xx = (r % 2) * 90; xx < W; xx += 180) { y.beginPath(); y.moveTo(xx, yy); y.lineTo(xx, yy + 96); y.stroke(); } }
+  y.restore();
+  y.strokeStyle = '#120D0B'; y.lineWidth = 34; y.beginPath(); archPath(y); y.stroke();          // moulding around the opening
+  y.strokeStyle = 'rgba(255,200,150,0.10)'; y.lineWidth = 3; y.beginPath(); archPath(y, { ...ARCH, l: ARCH.l + 17, r: ARCH.r - 17, R: ARCH.R - 17 }); y.stroke();
+  y.fillStyle = '#100B09'; y.fillRect(529, 1000, 22, 570);                                       // centre mullion
+  y.lineWidth = 20; y.strokeStyle = '#100B09'; y.beginPath(); y.arc(540, 420, 118, 0, TAU); y.stroke();   // rose window ring
+  for (let k = 0; k < 6; k++) { const a = k * TAU / 6; y.beginPath(); y.arc(540 + Math.cos(a) * 62, 420 + Math.sin(a) * 62, 46, 0, TAU); y.lineWidth = 9; y.stroke(); }  // six foils
+  y.fillStyle = '#1C1411'; y.fillRect(60, 1556, 960, 34);                                       // stone sill
+  RW = { city, wall };
+}
+function rainwindow(g, t) {
+  if (!V) { calm(g, t); return; }                                      // drawn for 9:16 only
+  if (!RW) rwLayers();
+  const wa = SP.warm_at ?? 1e9, w = ss(seg(t, wa, wa + 4));              // 0 = night, 1 = warm gold
+  const fl = (SP.flashes || []).reduce((m, f) => t < f ? m : Math.max(m, Math.exp(-(t - f) * 9) + 0.6 * (t > f + 0.13 ? Math.exp(-(t - f - 0.13) * 11) : 0)), 0);
+  vgrad(g, [[0, '#070A16'], [0.45, '#141A2E'], [0.8, '#272238'], [1, '#120E18']]);      // night sky
+  g.globalAlpha = w; vgrad(g, [[0, '#2A1630'], [0.45, '#7A3E3A'], [0.78, '#F2B26C'], [1, '#3A1E18']]); g.globalAlpha = 1;   // warm sky
+  if (w > 0) glow(g, 540, 1420, 700, '#FFC27A', 0.45 * w);              // gold light rising behind the town
+  if (fl > 0) { g.fillStyle = `rgba(200,215,255,${Math.min(0.75, fl * 0.7)})`; g.fillRect(0, 0, W, H); }
+  g.drawImage(RW.city, 0, 0);
+  g.save(); g.strokeStyle = `rgba(185,195,225,${0.28 * (1 - 0.7 * w)})`; g.lineWidth = 2;            // rain outside, softer once warm
+  for (let i = 0; i < 220; i++) {
+    const sp = 1400 + hash(i * 1.9) * 900, len = 40 + hash(i * 3.3) * 60, x0 = hash(i * 7.1) * (W + 200) - 100;
+    const yy = (hash(i * 2.3) * H + t * sp) % (H + 200) - 100, xx = x0 + yy * 0.1;
+    g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx + len * 0.1, yy + len); g.stroke();
+  }
+  g.restore();
+  g.save(); g.beginPath(); archPath(g); g.clip();                        // water on the glass
+  for (let i = 0; i < 150; i++) {                                        // resting drops
+    const x = 100 + hash(i * 5.3) * 880, y = 200 + hash(i * 8.9) * 1360, r = 2 + hash(i * 3.7) * 5;
+    g.fillStyle = 'rgba(10,12,20,0.35)'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.fillStyle = `rgba(230,235,255,${0.35 + 0.3 * w})`; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.35, r * 0.35, 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 16; i++) {                                         // drops sliding down, leaving a trail
+    const x = 120 + hash(i * 6.6) * 840, sp = 60 + hash(i * 4.1) * 140, y = 200 + ((t * sp + hash(i * 9.9) * 1400) % 1400);
+    const tr = g.createLinearGradient(0, y - 160, 0, y); tr.addColorStop(0, 'rgba(200,210,240,0)'); tr.addColorStop(1, 'rgba(200,210,240,0.35)');
+    g.strokeStyle = tr; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - 160); g.lineTo(x + Math.sin(i) * 6, y); g.stroke();
+    g.fillStyle = 'rgba(235,240,255,0.7)'; g.beginPath(); g.arc(x + Math.sin(i) * 6, y, 5, 0, TAU); g.fill();
+  }
+  const sh = g.createLinearGradient(160, 200, 920, 1500); sh.addColorStop(0.3, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.04)'); sh.addColorStop(0.7, 'rgba(255,255,255,0)');
+  g.fillStyle = sh; g.fillRect(0, 0, W, H);                              // faint sheen on the glass
+  g.restore();
+  g.drawImage(RW.wall, 0, 0);
+  if (fl > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(120,140,200,${fl * 0.12})`; g.fillRect(0, 0, W, H); g.restore(); }   // lightning catches the stone
+  const fk = 0.85 + 0.15 * Math.sin(t * 17) * Math.sin(t * 7.3 + 1), cx = 250, cy = 1395;   // candle flicker
+  g.save(); g.globalCompositeOperation = 'lighter'; glow(g, cx, cy - 20, 620, '#FF9A40', (0.16 + 0.12 * w) * fk); g.restore();
+  const cg = g.createLinearGradient(cx - 30, 0, cx + 30, 0); cg.addColorStop(0, '#B89A78'); cg.addColorStop(0.5, '#EAD8BC'); cg.addColorStop(1, '#8C7258');
+  g.fillStyle = cg; g.fillRect(cx - 30, 1410, 60, 148);                  // candle body
+  g.fillStyle = '#2A1A10'; g.fillRect(cx - 2, 1392, 4, 20);              // wick
+  g.save(); g.translate(cx + Math.sin(t * 9) * 2, 1392); g.scale(1, fk);  // flame
+  const fg = g.createRadialGradient(0, -10, 2, 0, -14, 34); fg.addColorStop(0, '#FFFBE8'); fg.addColorStop(0.4, '#FFD27A'); fg.addColorStop(1, 'rgba(255,140,40,0)');
+  g.fillStyle = fg; g.beginPath(); g.moveTo(0, -62); g.quadraticCurveTo(18, -16, 0, 6); g.quadraticCurveTo(-18, -16, 0, -62); g.fill(); g.restore();
+  vignette(g, 0.55);
 }
 // spec.image_focus: {x, y} 0..1 = which part of the photo stays in frame when cropping (0.5 = centre)
 // spec.dim: darkening 0..1 (default 0.38) · spec.scrim: true or a y in px = soft dark band behind the text
