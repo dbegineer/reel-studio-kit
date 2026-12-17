@@ -11,7 +11,7 @@ export const PAL = {
   accent: '#8B7CFF', red: '#FF5A5F', cool: '#3B4CCA',
 };
 export const FONT = { ui: 'Inter', disp: 'InterTight', mono: 'JBMono', deva: 'NotoDeva', devaSerif: 'TiroDeva', serif: 'Cormorant',
-  hand: 'Caveat', soft: 'Quicksand', elegant: 'Playfair', bold: 'Bebas', script: 'DancingScript', sketch: 'Amatic' };   // mood fonts
+  hand: 'Caveat', soft: 'Quicksand', elegant: 'Playfair', bold: 'Bebas', script: 'DancingScript', sketch: 'Amatic', editorial: 'InstrumentSerif' };   // mood fonts
 /** Swap the brand accent colour (the only colour). Example: setAccent('#D97757') */
 export function setAccent(hex) { PAL.accent = hex; }
 export const font = (px, wt = 500, fam = 'ui') => `${wt} ${px}px ${FONT[fam] || fam}`;

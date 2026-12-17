@@ -17,7 +17,7 @@ export async function loadBrand(id, root = './kit') {
   PAL.accent = CH.accent;
   ICON = await img(`${root}/${CH.icon}`); LOGO = await img(`${root}/${CH.logo}`);
   await Promise.all(['500 40px Inter', '600 40px Inter', '700 40px Inter', '500 40px JBMono', '500 40px NotoDeva', '700 40px NotoDeva', '400 40px TiroDeva', '500 40px Cormorant', '600 40px Cormorant', 'italic 500 40px Cormorant', 'italic 600 40px Cormorant', '400 40px Inter', '600 40px InterTight', '400 40px JBMono',
-    '500 40px Caveat', '700 40px Caveat', '500 40px Quicksand', '700 40px Quicksand', '500 40px Playfair', '700 40px Playfair', 'italic 500 40px Playfair',
+    '500 40px Caveat', '700 40px Caveat', '500 40px Quicksand', '700 40px Quicksand', '500 40px Playfair', '700 40px Playfair', 'italic 500 40px Playfair', '400 40px InstrumentSerif', 'italic 400 40px InstrumentSerif',
     '400 40px Bebas', '500 40px DancingScript', '700 40px DancingScript', '400 40px Amatic', '700 40px Amatic'].map(f => document.fonts.load(f)));
   return CH;
 }

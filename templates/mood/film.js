@@ -290,7 +290,7 @@ function drawWords(g, t, c, y0, px, wt, fam, light) {
   });
 }
 const famFor = (c, def = 'serif') => c.font || (/[ऀ-ॿ]/.test(c.text) ? 'deva' : def);
-const wtFor = (f, c) => (c && c.wt) || ({ serif: 600, devaSerif: 400, bold: 400, sketch: 700 }[f] ?? 700);   // c.wt overrides
+const wtFor = (f, c) => (c && c.wt) || ({ serif: 600, devaSerif: 400, bold: 400, sketch: 700, editorial: 400 }[f] ?? 700);   // c.wt overrides
 // spec.texts: [{t0, t1, text, size?, y?, font?, accent?, words?, stagger?}]
 function cards(g, t) {
   const light = SP.look === 'light' || !!SP.text_dark;   // spec.text_dark: ink text for bright, airy photos
